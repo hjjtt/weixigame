@@ -1,0 +1,87 @@
+/**
+ * 设计变量 - variables.wxss
+ * 知记 Zhiji 设计系统 v2
+ * 清透学术风：统一颜色、间距、字号、圆角、阴影
+ */
+page {
+  /* ============ 主色 ============ */
+  --color-primary: #2563EB;
+  --color-primary-light: #EFF6FF;
+  --color-primary-dark: #1D4ED8;
+  --color-primary-gradient: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+
+  /* ============ 功能色 ============ */
+  --color-success: #10B981;
+  --color-success-light: #ECFDF5;
+  --color-warning: #F59E0B;
+  --color-warning-light: #FFFBEB;
+  --color-danger: #F43F5E;
+  --color-danger-light: #FFF1F2;
+  --color-info: #64748B;
+
+  /* ============ 学科色 ============ */
+  --color-subject-math: #3B82F6;
+  --color-subject-chinese: #F43F5E;
+  --color-subject-english: #8B5CF6;
+  --color-subject-physics: #A855F7;
+  --color-subject-chemistry: #10B981;
+  --color-subject-biology: #14B8A6;
+  --color-subject-history: #D97706;
+  --color-subject-geography: #0EA5E9;
+  --color-subject-politics: #EF4444;
+
+  /* ============ 中性色 ============ */
+  --color-text-primary: #1F2937;
+  --color-text-secondary: #64748B;
+  --color-text-tertiary: #94A3B8;
+  --color-text-placeholder: #CBD5E1;
+
+  --color-border: #E2E8F0;
+  --color-border-light: #F1F5F9;
+  --color-bg-page: #F8FAFC;
+  --color-bg-card: #FFFFFF;
+  --color-bg-mask: rgba(15, 23, 42, .45);
+
+  /* ============ 字号 ============ */
+  --font-size-xs: 20rpx;
+  --font-size-sm: 24rpx;
+  --font-size-md: 28rpx;
+  --font-size-lg: 32rpx;
+  --font-size-xl: 36rpx;
+  --font-size-2xl: 44rpx;
+  --font-size-3xl: 56rpx;
+
+  /* ============ 字重 ============ */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* ============ 间距 (8rpx 基准) ============ */
+  --spacing-xs: 8rpx;
+  --spacing-sm: 16rpx;
+  --spacing-md: 24rpx;
+  --spacing-lg: 32rpx;
+  --spacing-xl: 48rpx;
+  --spacing-xxl: 64rpx;
+
+  /* ============ 圆角 ============ */
+  --radius-sm: 8rpx;
+  --radius-md: 12rpx;
+  --radius-lg: 16rpx;
+  --radius-xl: 24rpx;
+  --radius-full: 9999rpx;
+
+  /* ============ 阴影 ============ */
+  --shadow-sm: 0 2rpx 8rpx rgba(15, 23, 42, .04);
+  --shadow-md: 0 4rpx 16rpx rgba(15, 23, 42, .06);
+  --shadow-lg: 0 12rpx 32rpx rgba(15, 23, 42, .08);
+
+  /* ============ 层级 ============ */
+  --z-index-base: 1;
+  --z-index-dropdown: 100;
+  --z-index-sticky: 200;
+  --z-index-fixed: 300;
+  --z-index-modal: 400;
+  --z-index-toast: 500;
+}

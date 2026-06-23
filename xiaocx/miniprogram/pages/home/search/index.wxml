@@ -1,0 +1,72 @@
+<!--pages/home/search/index.wxml-->
+<view class="search-page">
+  <navbar title="搜索" show-back="{{true}}" background="#ffffff" color="#1F2937" />
+
+  <!-- 顶部搜索栏 -->
+  <view class="search-header">
+    <view class="search-input-wrap">
+      <svg-icon class="search-icon" name="search" size="md" />
+      <input class="search-input"
+             type="text"
+             value="{{keyword}}"
+             confirm-type="search"
+             focus="true"
+             placeholder="搜索笔记 / 题目 / 知识点"
+             bindinput="onInput"
+             bindconfirm="onSearch" />
+      <text class="search-clear" wx:if="{{keyword}}" bindtap="onInput" data-value="">×</text>
+    </view>
+    <view class="search-cancel" bindtap="onCancel">取消</view>
+  </view>
+
+  <!-- 未搜索时：历史 + 热门 -->
+  <block wx:if="{{!hasSearched}}">
+    <!-- 搜索历史 -->
+    <view class="block" wx:if="{{histories.length}}">
+      <view class="block-header">
+        <view class="block-title">搜索历史</view>
+        <view class="block-action" bindtap="onClearHistory">清空</view>
+      </view>
+      <view class="tag-list">
+        <view class="tag tag-history" wx:for="{{histories}}" wx:key="*this"
+              data-word="{{item}}" bindtap="onTapHistory">
+          <text>{{item}}</text>
+          <text class="tag-remove" catchtap="onRemoveHistory" data-word="{{item}}">×</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 热门搜索 -->
+    <view class="block">
+      <view class="block-header">
+        <view class="block-title">热门搜索</view>
+      </view>
+      <view class="tag-list">
+        <view class="tag tag-hot" wx:for="{{hotSearches}}" wx:key="word"
+              data-word="{{item.word}}" bindtap="onTapHot">
+          <text class="hot-index">{{index + 1}}</text>
+          <text>{{item.word}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 搜索中 -->
+  <view class="loading-state" wx:if="{{loading}}">搜索中...</view>
+
+  <!-- 搜索结果 -->
+  <block wx:elif="{{hasSearched}}">
+    <view class="result-list" wx:if="{{results.length}}">
+      <view class="result-item" wx:for="{{results}}" wx:key="id"
+            data-id="{{item.id}}" bindtap="onTapResult">
+        <view class="result-title">{{item.title}}</view>
+        <view class="result-summary">{{item.summary}}</view>
+        <view class="result-meta">
+          <text class="result-subject">{{item.subject}}</text>
+          <text class="result-date">{{item.date}}</text>
+        </view>
+      </view>
+    </view>
+    <empty wx:else text="没有找到相关内容，换个关键词试试" />
+  </block>
+</view>

@@ -1,0 +1,11 @@
+{
+  "name": "contentCheck",
+  "version": "1.0.0",
+  "description": "内容安全检测：本地敏感词库 + 微信 security API",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  },
+  "author": "Zhiji Team",
+  "license": "MIT"
+}

@@ -1,0 +1,184 @@
+/* pages/home/feedback/index.wxss */
+.feedback-page {
+  min-height: 100vh;
+  background: #F5F7FB;
+  padding-bottom: 60rpx;
+  padding-top: 180rpx;
+}
+
+/* section */
+.section {
+  margin: 24rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1F2937;
+  margin-bottom: 20rpx;
+}
+
+/* ========== FAQ ========== */
+.faq-list {
+  margin: 0 -8rpx;
+}
+.faq-item {
+  padding: 20rpx 8rpx;
+  border-bottom: 1rpx solid #F0F1F5;
+}
+.faq-item:last-child { border-bottom: none; }
+.faq-question {
+  display: flex;
+  align-items: center;
+}
+.faq-q-icon {
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  text-align: center;
+  background: #3D7BFF;
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 600;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+.faq-q-text {
+  flex: 1;
+  margin-left: 16rpx;
+  font-size: 28rpx;
+  color: #1F2937;
+}
+.faq-arrow {
+  font-size: 36rpx;
+  color: #9CA3AF;
+  transition: transform .2s;
+  flex-shrink: 0;
+  transform: rotate(0deg);
+}
+.faq-arrow-up {
+  transform: rotate(90deg);
+}
+.faq-answer {
+  padding-left: 52rpx;
+  margin-top: 16rpx;
+}
+.faq-a-line {
+  width: 4rpx;
+  height: 100%;
+  background: #E5E7EB;
+  position: absolute;
+  left: 36rpx;
+}
+.faq-a-text {
+  font-size: 26rpx;
+  color: #6B7280;
+  line-height: 1.8;
+}
+
+/* ========== 表单 ========== */
+.form-group {
+  margin-bottom: 28rpx;
+}
+.form-label {
+  font-size: 28rpx;
+  color: #1F2937;
+  font-weight: 500;
+  margin-bottom: 12rpx;
+}
+.form-hint {
+  font-weight: 400;
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+.form-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80rpx;
+  padding: 0 24rpx;
+  background: #F9FAFB;
+  border: 2rpx solid #E5E7EB;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #1F2937;
+}
+.picker-arrow {
+  font-size: 32rpx;
+  color: #9CA3AF;
+}
+.form-textarea {
+  width: 100%;
+  height: 240rpx;
+  padding: 20rpx 24rpx;
+  background: #F9FAFB;
+  border: 2rpx solid #E5E7EB;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #1F2937;
+  box-sizing: border-box;
+}
+.textarea-count {
+  text-align: right;
+  font-size: 22rpx;
+  color: #9CA3AF;
+  margin-top: 8rpx;
+}
+.form-input {
+  height: 80rpx;
+  padding: 0 24rpx;
+  background: #F9FAFB;
+  border: 2rpx solid #E5E7EB;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #1F2937;
+}
+.btn-submit {
+  margin-top: 16rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  background: linear-gradient(135deg, #5B8DEF 0%, #6C5CE7 100%);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 16rpx;
+}
+.btn-disabled {
+  opacity: .6;
+  pointer-events: none;
+}
+
+/* ========== 提交成功 ========== */
+.success-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 0;
+}
+.success-icon {
+  font-size: 80rpx;
+}
+.success-text {
+  margin-top: 24rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #26AD66;
+}
+.success-sub {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #6B7280;
+  text-align: center;
+  line-height: 1.6;
+}
+.btn-continue {
+  margin-top: 40rpx;
+  padding: 16rpx 48rpx;
+  background: #E8F0FF;
+  color: #3D7BFF;
+  font-size: 28rpx;
+  border-radius: 9999rpx;
+}

@@ -1,0 +1,44 @@
+.ai-input {
+  display: flex;
+  align-items: flex-end;
+  gap: 16rpx;
+  padding: 16rpx 24rpx;
+  background: #fff;
+  border-top: 1rpx solid #E5E7EB;
+}
+.ai-input-toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+.ai-input-btn {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F3F4F6;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+}
+.ai-input-btn.active { background: #2563EB; color: #fff; }
+.ai-input-textarea {
+  flex: 1;
+  min-height: 64rpx;
+  max-height: 240rpx;
+  padding: 16rpx 24rpx;
+  background: #F3F4F6;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  width: 100%;
+}
+.ai-input-send {
+  padding: 16rpx 32rpx;
+  background: #2563EB;
+  color: #fff;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+}
+.ai-input-send.disabled { opacity: .6; }

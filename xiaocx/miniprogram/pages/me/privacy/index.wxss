@@ -1,0 +1,166 @@
+/* pages/me/privacy/index.wxss */
+.privacy-page {
+  min-height: 100vh;
+  background: var(--color-bg-page);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tab 切换 */
+.tabs {
+  display: flex;
+  position: relative;
+  background: #fff;
+  border-bottom: 1rpx solid var(--color-border);
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 28rpx 0;
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+  position: relative;
+  z-index: 1;
+}
+.tab.active {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  width: 50%;
+  height: 4rpx;
+  background: var(--color-primary);
+  border-radius: 2rpx;
+  transition: left 0.25s ease;
+}
+
+/* 内容滚动区 */
+.content-scroll {
+  flex: 1;
+  height: 0;
+}
+.content-wrap {
+  padding: var(--spacing-md);
+  padding-bottom: 400rpx;
+}
+
+/* 文档标题 */
+.doc-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-align: center;
+  margin-bottom: 12rpx;
+}
+.doc-date {
+  font-size: 22rpx;
+  color: var(--color-text-placeholder);
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+}
+.doc-intro {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  margin-bottom: var(--spacing-lg);
+  padding: 20rpx;
+  background: var(--color-primary-light);
+  border-radius: var(--radius-md);
+  border-left: 6rpx solid var(--color-primary);
+}
+
+/* 章节 */
+.doc-section {
+  margin-bottom: var(--spacing-lg);
+}
+.doc-section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 12rpx;
+}
+.doc-section-body {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  line-height: 2;
+  text-align: justify;
+}
+
+/* 复制行 */
+.copy-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 24rpx;
+  margin-top: var(--spacing-md);
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
+}
+.copy-icon { font-size: 28rpx; }
+.copy-text { font-size: 26rpx; color: var(--color-primary); }
+
+/* 底部操作区 */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--spacing-md);
+  background: rgba(255, 255, 255, 0.97);
+  border-top: 1rpx solid var(--color-border);
+  z-index: 100;
+}
+
+/* 授权状态 */
+.auth-status {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+.auth-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+}
+.auth-dot.granted { background: var(--color-success); }
+.auth-dot.revoked { background: var(--color-warning); }
+.auth-text {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+
+/* 撤回/授权按钮 */
+.revoke-btn {
+  height: 88rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid var(--color-danger);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: var(--color-danger);
+  margin-bottom: 16rpx;
+}
+.grant-btn {
+  height: 88rpx;
+  border-radius: 999rpx;
+  background: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: #fff;
+  font-weight: 500;
+  margin-bottom: 16rpx;
+}
+
+/* 版本 */
+.version-info {
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--color-text-placeholder);
+}

@@ -1,0 +1,352 @@
+/* pages/me/feedback/index.wxss */
+.feedback-page {
+  min-height: 100vh;
+  background: var(--color-bg-page);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tab 切换 */
+.tabs {
+  display: flex;
+  position: relative;
+  background: #fff;
+  border-bottom: 1rpx solid var(--color-border);
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 28rpx 0;
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+  position: relative;
+  z-index: 1;
+}
+.tab.active {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  width: 33.33%;
+  height: 4rpx;
+  background: var(--color-primary);
+  border-radius: 2rpx;
+  transition: left 0.25s ease;
+}
+
+/* 内容区 */
+.content-scroll {
+  flex: 1;
+  height: 0;
+}
+.content-wrap {
+  padding: var(--spacing-md);
+  padding-bottom: 40rpx;
+}
+
+/* ========== 使用指南 ========== */
+.guide-card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  padding: 28rpx var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+}
+.guide-head {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+.guide-icon { font-size: 36rpx; }
+.guide-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.guide-body {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* ========== 常见问题 ========== */
+.faq-card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.faq-card.expanded {
+  box-shadow: var(--shadow-md);
+}
+.faq-head {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 28rpx var(--spacing-md);
+}
+.faq-icon {
+  width: 48rpx;
+  height: 48rpx;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+  text-align: center;
+  line-height: 48rpx;
+}
+.faq-question {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+.faq-arrow {
+  font-size: 36rpx;
+  color: var(--color-text-placeholder);
+  line-height: 1;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.faq-arrow.up {
+  transform: rotate(90deg);
+}
+.faq-answer {
+  display: flex;
+  gap: 16rpx;
+  padding: 0 var(--spacing-md) 28rpx;
+  border-top: 1rpx solid var(--color-border);
+  padding-top: 20rpx;
+}
+.faq-answer-icon {
+  width: 48rpx;
+  height: 48rpx;
+  background: #FFF7E6;
+  color: var(--color-warning);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+  text-align: center;
+  line-height: 48rpx;
+}
+.faq-answer-text {
+  flex: 1;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* ========== 联系客服 ========== */
+.contact-header {
+  text-align: center;
+  padding: var(--spacing-lg) 0 var(--spacing-md);
+}
+.contact-icon-wrap {
+  font-size: 72rpx;
+  margin-bottom: 16rpx;
+}
+.contact-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 12rpx;
+}
+.contact-subtitle {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  padding: 28rpx var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+}
+.contact-card-icon { font-size: 44rpx; }
+.contact-card-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+.contact-card-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.contact-card-desc {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+.contact-arrow {
+  font-size: 36rpx;
+  color: var(--color-text-placeholder);
+  line-height: 1;
+}
+
+/* 工作时间 */
+.work-time {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  padding: 28rpx var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+}
+.work-time-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 20rpx;
+}
+.work-time-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+}
+.work-time-label {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+.work-time-val {
+  font-size: 26rpx;
+  color: var(--color-text-primary);
+}
+
+/* ========== 客服对话弹层 ========== */
+.cs-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 999;
+  display: flex;
+  align-items: flex-end;
+}
+.cs-panel {
+  width: 100%;
+  height: 75vh;
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  display: flex;
+  flex-direction: column;
+}
+.cs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx var(--spacing-md);
+  border-bottom: 1rpx solid var(--color-border);
+}
+.cs-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.cs-close {
+  font-size: 36rpx;
+  color: var(--color-text-placeholder);
+  padding: 0 12rpx;
+}
+
+/* 对话区 */
+.cs-messages {
+  flex: 1;
+  padding: var(--spacing-md);
+  overflow-y: auto;
+}
+.cs-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  margin-bottom: var(--spacing-md);
+}
+.cs-row-user {
+  flex-direction: row-reverse;
+}
+.cs-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.cs-avatar-user {
+  background: #F0F9FF;
+  color: var(--color-primary);
+}
+.cs-bubble {
+  max-width: 70%;
+  padding: 20rpx 24rpx;
+  border-radius: var(--radius-lg);
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+.cs-bubble-ai {
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  border-bottom-left-radius: 4rpx;
+}
+.cs-bubble-user {
+  background: var(--color-primary);
+  color: #fff;
+  border-bottom-right-radius: 4rpx;
+}
+.cs-loading {
+  color: var(--color-text-placeholder);
+  font-style: italic;
+}
+
+/* 输入区 */
+.cs-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx var(--spacing-md);
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid var(--color-border);
+}
+.cs-input {
+  flex: 1;
+  height: 72rpx;
+  background: var(--color-bg-page);
+  border-radius: 999rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+}
+.cs-send {
+  width: 120rpx;
+  height: 72rpx;
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 500;
+  flex-shrink: 0;
+}

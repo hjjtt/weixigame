@@ -1,0 +1,9 @@
+{
+  "name": "getConfig",
+  "version": "1.0.0",
+  "description": "动态配置：AI 模型列表/VIP 定价/公告等",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

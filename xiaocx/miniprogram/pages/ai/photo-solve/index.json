@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "拍照解题",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#F5F7FB",
+  "usingComponents": {
+    "navbar": "/components/navbar/index",
+    "loading": "/components/loading/index",
+    "privacy-modal": "/components/privacy-modal/index"
+  }
+}

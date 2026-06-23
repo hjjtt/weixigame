@@ -1,0 +1,18 @@
+<view class="cd-mask" wx:if="{{visible}}" bindtap="onMask">
+  <view class="cd-wrap" catchtap="">
+    <view class="cd-title {{type}}">{{title}}</view>
+    <view class="cd-content">
+      <slot>
+        <text>{{content}}</text>
+      </slot>
+    </view>
+    <view class="cd-checkbox" wx:if="{{showCheckbox}}" bindtap="onCheck">
+      <view class="cd-checkbox-box {{checked ? 'checked' : ''}}"></view>
+      <text>{{checkboxText}}</text>
+    </view>
+    <view class="cd-actions">
+      <view wx:if="{{showCancel}}" class="cd-btn cd-btn-cancel" bindtap="onCancel">{{cancelText}}</view>
+      <view class="cd-btn cd-btn-confirm" bindtap="onConfirm">{{confirmText}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,245 @@
+.page {
+  min-height: 100vh;
+  background: #F5F7FA;
+  padding-bottom: 40rpx;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+}
+.tag {
+  display: inline-block;
+  font-size: 22rpx;
+  color: #fff;
+  padding: 6rpx 20rpx;
+  border-radius: 8rpx;
+}
+.time {
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+/* 图片占位 */
+.image-box {
+  margin: 0 32rpx 24rpx;
+}
+.q-img {
+  width: 100%;
+  border-radius: 16rpx;
+}
+.img-placeholder {
+  width: 100%;
+  height: 300rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  border: 2rpx dashed #D1D5DB;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+}
+.placeholder-icon {
+  font-size: 60rpx;
+}
+.placeholder-text {
+  font-size: 26rpx;
+  color: #9CA3AF;
+}
+
+/* 区块 */
+.section {
+  background: #fff;
+  margin: 0 32rpx 24rpx;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1F2937;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+.title-icon {
+  font-size: 28rpx;
+}
+.section-body {
+  font-size: 28rpx;
+  color: #374151;
+  line-height: 1.7;
+}
+
+/* 答案对比 */
+.answer-row {
+  display: flex;
+  gap: 20rpx;
+  margin: 0 32rpx 24rpx;
+}
+.answer-box {
+  flex: 1;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+.answer-box.my {
+  border-top: 4rpx solid #FF6B6B;
+}
+.answer-box.correct {
+  border-top: 4rpx solid #26AD66;
+}
+.answer-label {
+  font-size: 22rpx;
+  color: #6B7280;
+  margin-bottom: 12rpx;
+}
+.answer-text {
+  font-size: 26rpx;
+  color: #1F2937;
+  line-height: 1.5;
+}
+
+/* AI 解析步骤 */
+.steps { padding-top: 8rpx; }
+.step {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+.step:last-child { margin-bottom: 0; }
+.step-num {
+  width: 40rpx;
+  height: 40rpx;
+  background: #EBF0FF;
+  color: #3D7BFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.step-text {
+  font-size: 28rpx;
+  color: #374151;
+  line-height: 1.7;
+  flex: 1;
+}
+
+/* 相似题 */
+.similar-list { margin-top: 4rpx; }
+.similar-item {
+  display: flex;
+  gap: 12rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F1F3F5;
+}
+.similar-item:last-child { border-bottom: none; }
+.similar-idx {
+  font-size: 26rpx;
+  color: #6B7280;
+  flex-shrink: 0;
+  padding-top: 2rpx;
+}
+.similar-q {
+  font-size: 28rpx;
+  color: #1F2937;
+  line-height: 1.5;
+  margin-bottom: 8rpx;
+}
+.similar-a {
+  font-size: 24rpx;
+  color: #26AD66;
+}
+
+/* 掌握度 */
+.mastery-picker {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 0;
+}
+.mastery-stars {
+  display: flex;
+  gap: 4rpx;
+}
+.star {
+  font-size: 36rpx;
+  color: #D1D5DB;
+}
+.star.on {
+  color: #FF9F43;
+}
+.mastery-label {
+  font-size: 28rpx;
+  color: #1F2937;
+}
+.picker-arrow {
+  font-size: 24rpx;
+  color: #9CA3AF;
+  margin-left: auto;
+}
+
+/* 底部操作栏 */
+.action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 20rpx 32rpx 32rpx;
+  background: #fff;
+  box-shadow: 0 -4rpx 16rpx rgba(0,0,0,0.04);
+  z-index: 10;
+}
+.action-placeholder { height: 120rpx; }
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+  font-size: 22rpx;
+  color: #6B7280;
+  padding: 12rpx 28rpx;
+  border-radius: 16rpx;
+}
+.action-btn.active {
+  color: #FF9F43;
+}
+.action-btn.primary {
+  background: linear-gradient(135deg, #3D7BFF, #5B8DEF);
+  color: #fff;
+  padding: 12rpx 40rpx;
+  border-radius: 9999rpx;
+  flex-direction: row;
+  gap: 8rpx;
+}
+.action-icon {
+  font-size: 28rpx;
+}
+
+/* 分享卡片蒙层 */
+.share-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+}
+.share-sheet {
+  width: 100%;
+  background: #fff;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 32rpx 32rpx 48rpx;
+}

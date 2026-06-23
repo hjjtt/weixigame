@@ -1,0 +1,101 @@
+<navbar title="隐私协议" show-back="{{true}}" />
+
+<view class="privacy-page">
+
+  <!-- Tab 切换 -->
+  <view class="tabs">
+    <view
+      class="tab {{activeTab === 0 ? 'active' : ''}}"
+      data-tab="0"
+      bindtap="onSwitchTab"
+    >用户协议</view>
+    <view
+      class="tab {{activeTab === 1 ? 'active' : ''}}"
+      data-tab="1"
+      bindtap="onSwitchTab"
+    >隐私政策</view>
+    <view class="tab-indicator" style="left: {{activeTab === 0 ? '0' : '50%'}}"></view>
+  </view>
+
+  <!-- 用户协议 -->
+  <scroll-view class="content-scroll" scroll-y wx:if="{{activeTab === 0}}">
+    <view class="content-wrap">
+      <view class="doc-title">知记用户服务协议</view>
+      <view class="doc-date">更新日期：2026 年 6 月 15 日 ｜ 生效日期：2026 年 6 月 15 日</view>
+
+      <block wx:for="{{userAgreement}}" wx:key="title">
+        <view class="doc-section">
+          <view class="doc-section-title">{{item.title}}</view>
+          <view class="doc-section-body">{{item.content}}</view>
+        </view>
+      </block>
+
+      <!-- 底部复制 -->
+      <view class="copy-row" bindtap="onCopyAgreement">
+        <text class="copy-icon">📋</text>
+        <text class="copy-text">复制协议文本</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 隐私政策 -->
+  <scroll-view class="content-scroll" scroll-y wx:if="{{activeTab === 1}}">
+    <view class="content-wrap">
+      <view class="doc-title">知记隐私政策</view>
+      <view class="doc-date">更新日期：2026 年 6 月 15 日 ｜ 生效日期：2026 年 6 月 15 日</view>
+
+      <view class="doc-intro">
+        本隐私政策说明了"知记"如何收集、使用和保护您的个人信息。我们深知个人信息对您的重要性，将尽全力保护您的个人信息安全。
+      </view>
+
+      <block wx:for="{{privacyPolicy}}" wx:key="title">
+        <view class="doc-section">
+          <view class="doc-section-title">{{item.title}}</view>
+          <view class="doc-section-body">{{item.content}}</view>
+        </view>
+      </block>
+
+      <view class="copy-row" bindtap="onCopyAgreement">
+        <text class="copy-icon">📋</text>
+        <text class="copy-text">复制隐私政策</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部操作区 -->
+  <view class="bottom-bar safe-bottom">
+    <!-- 授权状态 -->
+    <view class="auth-status" wx:if="{{authGranted}}">
+      <view class="auth-dot granted"></view>
+      <text class="auth-text">已授权数据收集和使用</text>
+    </view>
+    <view class="auth-status" wx:else>
+      <view class="auth-dot revoked"></view>
+      <text class="auth-text">已撤回数据授权</text>
+    </view>
+
+    <!-- 撤回 / 重新授权按钮 -->
+    <view wx:if="{{authGranted}}" class="revoke-btn" bindtap="onShowRevokeDialog">
+      <text>撤回数据授权</text>
+    </view>
+    <view wx:else class="grant-btn" bindtap="onGrantAuth">
+      <text>重新授权</text>
+    </view>
+
+    <!-- 版本信息 -->
+    <view class="version-info">
+      <text>知记 {{version}} (Build {{buildDate}})</text>
+    </view>
+  </view>
+</view>
+
+<!-- 撤回确认弹窗 -->
+<confirm-dialog
+  visible="{{showRevokeDialog}}"
+  title="撤回数据授权"
+  content="撤回授权后，部分 AI 功能将不可用，您的本地学习数据不会被删除。确定继续吗？"
+  confirm-text="确认撤回"
+  cancel-text="再想想"
+  bind:cancel="onCancelRevoke"
+  bind:confirm="onConfirmRevoke"
+/>

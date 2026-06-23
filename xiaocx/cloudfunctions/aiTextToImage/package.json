@@ -1,0 +1,12 @@
+{
+  "name": "aiTextToImage",
+  "version": "1.0.0",
+  "description": "文生图：Qwen/Qwen-Image，支持 cover/card/illustration 场景",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "openai": "^4.28.0"
+  },
+  "author": "Zhiji Team",
+  "license": "MIT"
+}

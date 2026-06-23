@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "卡片分享",
+  "usingComponents": {
+    "navbar": "/components/navbar/index",
+    "share-card": "/components/share-card/index"
+  }
+}

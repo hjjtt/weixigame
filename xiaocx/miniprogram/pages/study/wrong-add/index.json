@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "录入错题",
+  "usingComponents": {
+    "navbar": "/components/navbar/index",
+    "privacy-modal": "/components/privacy-modal/index"
+  }
+}

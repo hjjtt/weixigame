@@ -1,0 +1,159 @@
+/* pages/me/team/index.wxss */
+.page {
+  padding: 24rpx 32rpx 60rpx;
+  min-height: 100vh;
+  background: #F5F7FB;
+}
+
+/* 团队头部 */
+.team-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 0 40rpx;
+}
+.team-logo {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 24rpx;
+  margin-bottom: 20rpx;
+}
+.team-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1F2937;
+}
+.team-slogan {
+  font-size: 26rpx;
+  color: #6B7280;
+  margin-top: 12rpx;
+}
+
+/* 段落 */
+.section {
+  margin-bottom: 32rpx;
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1F2937;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+/* 成员卡片 */
+.member-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.member-card {
+  display: flex;
+  align-items: flex-start;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx 24rpx;
+}
+.avatar-wrap {
+  flex-shrink: 0;
+  margin-right: 20rpx;
+}
+.avatar-img {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+}
+.avatar-placeholder {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5B8DEF, #7C5CFC);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.avatar-text {
+  font-size: 36rpx;
+  color: #fff;
+  font-weight: 600;
+}
+.member-info {
+  flex: 1;
+  min-width: 0;
+}
+.member-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1F2937;
+  display: block;
+}
+.member-role {
+  font-size: 24rpx;
+  color: #5B8DEF;
+  margin-top: 4rpx;
+  display: block;
+}
+.member-intro {
+  font-size: 24rpx;
+  color: #6B7280;
+  margin-top: 8rpx;
+  line-height: 1.6;
+  display: block;
+}
+
+/* 愿景 */
+.vision-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  border-left: 6rpx solid #5B8DEF;
+}
+.vision-text {
+  font-size: 28rpx;
+  color: #374151;
+  line-height: 1.8;
+}
+
+/* 联系方式 */
+.contact-card {
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+.contact-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+.contact-item:last-child {
+  border-bottom: none;
+}
+.contact-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+.contact-info {
+  flex: 1;
+  min-width: 0;
+}
+.contact-label {
+  font-size: 24rpx;
+  color: #9CA3AF;
+  display: block;
+}
+.contact-value {
+  font-size: 28rpx;
+  color: #1F2937;
+  margin-top: 2rpx;
+  display: block;
+}
+.contact-copy {
+  font-size: 24rpx;
+  color: #5B8DEF;
+  padding: 8rpx 20rpx;
+  border: 1rpx solid #5B8DEF;
+  border-radius: 24rpx;
+  flex-shrink: 0;
+}

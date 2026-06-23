@@ -1,0 +1,48 @@
+<navbar title="分享结果" show-back="{{true}}" background="#F5F6F8" />
+
+<view class="result-page">
+
+  <!-- 成功状态 -->
+  <view class="result-card" wx:if="{{status === 'success'}}">
+    <view class="status-icon status-success">
+      <text class="icon-text">✓</text>
+    </view>
+    <text class="status-title">分享成功</text>
+    <text class="status-desc">{{reward.message}}</text>
+
+    <!-- 金币奖励 -->
+    <view class="reward-card">
+      <view class="reward-row">
+        <text class="reward-coin-icon">🪙</text>
+        <text class="reward-label">获得金币</text>
+        <text class="reward-value">+{{reward.coinCount}}</text>
+      </view>
+      <view class="reward-divider"></view>
+      <view class="reward-row">
+        <text class="reward-coin-icon">💰</text>
+        <text class="reward-label">当前金币</text>
+        <text class="reward-value">{{reward.totalCoins}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 失败状态 -->
+  <view class="result-card" wx:else>
+    <view class="status-icon status-fail">
+      <text class="icon-text">✕</text>
+    </view>
+    <text class="status-title">分享失败</text>
+    <text class="status-desc">{{failReason}}</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-area">
+    <view class="btn btn-secondary" bindtap="onRetryShare" wx:if="{{status !== 'success'}}">
+      <text>重新分享</text>
+    </view>
+    <view class="btn btn-primary" bindtap="onGoHome">
+      <text>返回首页</text>
+    </view>
+  </view>
+
+</view>

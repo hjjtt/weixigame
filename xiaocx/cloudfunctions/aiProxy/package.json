@@ -1,0 +1,12 @@
+{
+  "name": "aiProxy",
+  "version": "1.0.0",
+  "description": "AI 统一代理（兼容旧版）：chat/understandImage/textToImage/checkContent",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "openai": "^4.28.0"
+  },
+  "author": "Zhiji Team",
+  "license": "MIT"
+}

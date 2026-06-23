@@ -1,0 +1,106 @@
+<!--pages/study/index/index.wxml 学习中心 v2-->
+<view class="page study-page">
+  <loading wx:if="{{loading}}" show="{{true}}" fullscreen="{{true}}" text="加载中..." />
+
+  <block wx:else>
+    <!-- 顶部统计 -->
+    <view class="study-header">
+      <view class="stat-item">
+        <text class="stat-num">{{wrongTotal}}</text>
+        <text class="stat-label">错题</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{cardTotal}}</text>
+        <text class="stat-label">卡片</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{reviewToday}}</text>
+        <text class="stat-label">待复习</text>
+      </view>
+    </view>
+
+    <!-- Tab 切换 -->
+    <view class="tabs">
+      <view class="tab {{currentTab==='wrong'?'active':''}}" bindtap="switchTab" data-tab="wrong">错题本</view>
+      <view class="tab {{currentTab==='card'?'active':''}}" bindtap="switchTab" data-tab="card">知识卡片</view>
+      <view class="tab {{currentTab==='stats'?'active':''}}" bindtap="switchTab" data-tab="stats">统计</view>
+    </view>
+
+    <!-- 错题本 -->
+    <view wx:if="{{currentTab==='wrong'}}" class="tab-panel">
+      <view class="filter-bar">
+        <view class="filter-tag {{filter==='all'?'active':''}}" bindtap="setFilter" data-f="all">全部</view>
+        <view class="filter-tag {{filter==='review'?'active':''}}" bindtap="setFilter" data-f="review">待复习</view>
+        <view class="filter-tag {{filter==='mastered'?'active':''}}" bindtap="setFilter" data-f="mastered">已掌握</view>
+      </view>
+
+      <view wx:if="{{wrongList.length > 0}}">
+        <view class="wrong-card" wx:for="{{wrongList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+          <view class="card-header">
+            <view class="subject-tag" style="background:{{item.color}};">{{item.subject}}</view>
+            <text class="card-time">{{item.time}}</text>
+          </view>
+          <view class="card-question">{{item.question}}</view>
+          <view class="mastery-row">
+            <view class="mastery-bar">
+              <view class="mastery-fill" style="width:{{item.mastery}}%"></view>
+            </view>
+            <text class="mastery-text">掌握度 {{item.mastery}}%</text>
+          </view>
+        </view>
+      </view>
+
+      <empty wx:else image="/images/icons/question.svg" text="还没有错题，去拍一张吧" buttonText="录入错题" bind:tap="goAdd" />
+
+      <view class="fab-add" bindtap="goAdd">
+        <svg-icon name="plus" size="md" />
+      </view>
+    </view>
+
+    <!-- 知识卡片 -->
+    <view wx:if="{{currentTab==='card'}}" class="tab-panel">
+      <view wx:if="{{cardList.length > 0}}" class="card-grid">
+        <view class="card-item" wx:for="{{cardList}}" wx:key="id" bindtap="goCard" data-id="{{item.id}}">
+          <text class="card-subject" style="color:{{item.color}};">{{item.subject}}</text>
+          <text class="card-q">{{item.question}}</text>
+        </view>
+      </view>
+      <empty wx:else image="/images/icons/note.svg" text="还没有知识卡片" buttonText="去生成" bind:tap="goAdd" />
+    </view>
+
+    <!-- 统计 -->
+    <view wx:if="{{currentTab==='stats'}}" class="tab-panel">
+      <view class="overview-card">
+        <view class="ov-item">
+          <text class="ov-num">{{studyDays}}</text>
+          <text class="ov-label">学习天数</text>
+        </view>
+        <view class="ov-item">
+          <text class="ov-num">{{masterRate}}%</text>
+          <text class="ov-label">掌握率</text>
+        </view>
+        <view class="ov-item">
+          <text class="ov-num">{{streak}}</text>
+          <text class="ov-label">连续天数</text>
+        </view>
+      </view>
+
+      <view class="section chart-section">
+        <view class="section-header">
+          <text class="section-title">学科分布</text>
+        </view>
+        <view class="bar-chart">
+          <view class="bar-item" wx:for="{{subjectStats}}" wx:key="name">
+            <text class="bar-label">{{item.name}}</text>
+            <view class="bar-track">
+              <view class="bar-fill" style="width:{{item.percent}}%;background:{{item.color}}"></view>
+            </view>
+            <text class="bar-count">{{item.count}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="safe-bottom" style="height:40rpx;"></view>
+  </block>
+</view>

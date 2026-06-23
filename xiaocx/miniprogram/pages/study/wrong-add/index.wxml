@@ -1,0 +1,91 @@
+<view class="page">
+  <privacy-modal id="privacyModal" />
+  <navbar title="录入错题" show-back="{{true}}"></navbar>
+
+  <!-- 顶部 tab -->
+  <view class="tabs">
+    <view class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+          wx:for="{{tabs}}" wx:key="key"
+          data-key="{{item.key}}" bindtap="onTabChange">
+      <text>{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 拍照 tab -->
+  <view class="tab-content" wx:if="{{activeTab === 'camera'}}">
+    <view class="capture-box" bindtap="onTakePhoto">
+      <view class="capture-icon">📷</view>
+      <view class="capture-text">点击拍照</view>
+      <view class="capture-hint">将错题对准取景框拍摄</view>
+    </view>
+  </view>
+
+  <!-- 相册 tab -->
+  <view class="tab-content" wx:if="{{activeTab === 'album'}}">
+    <view class="capture-box" bindtap="onChooseAlbum">
+      <view class="capture-icon">🖼️</view>
+      <view class="capture-text">从相册选择</view>
+      <view class="capture-hint">选择已拍好的错题照片</view>
+    </view>
+  </view>
+
+  <!-- 手动录入 tab -->
+  <view class="tab-content" wx:if="{{activeTab === 'manual'}}">
+    <!-- 预览区（如果有图片） -->
+    <view class="preview-wrap" wx:if="{{previewSrc}}">
+      <image class="preview-img" src="{{previewSrc}}" mode="aspectFit" bindtap="onPreviewImage"></image>
+      <view class="preview-clear" catchtap="onClearImage">✕</view>
+    </view>
+
+    <!-- 学科 -->
+    <view class="form-group">
+      <view class="form-label">学科 <text class="required">*</text></view>
+      <picker bindchange="onSubjectChange" value="{{subjectIndex}}" range="{{subjectPickerRange}}">
+        <view class="form-picker">
+          <text>{{subjectPickerRange[subjectIndex]}}</text>
+          <text class="picker-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 难度 -->
+    <view class="form-group">
+      <view class="form-label">难度</view>
+      <picker bindchange="onDifficultyChange" value="{{difficultyIndex}}" range="{{difficultyPickerRange}}">
+        <view class="form-picker">
+          <text>{{difficultyPickerRange[difficultyIndex]}}</text>
+          <text class="picker-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 题目 -->
+    <view class="form-group">
+      <view class="form-label">题目内容 <text class="required">*</text></view>
+      <textarea class="form-textarea"
+                placeholder="请输入或粘贴题目内容"
+                maxlength="1000"
+                value="{{question}}"
+                bindinput="onQuestionInput"
+                auto-height></textarea>
+      <view class="char-count">{{question.length}}/1000</view>
+    </view>
+
+    <!-- 正确答案 -->
+    <view class="form-group">
+      <view class="form-label">正确答案 <text class="required">*</text></view>
+      <textarea class="form-textarea"
+                placeholder="请输入正确答案"
+                maxlength="500"
+                value="{{answer}}"
+                bindinput="onAnswerInput"
+                auto-height></textarea>
+      <view class="char-count">{{answer.length}}/500</view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-btn {{submitting ? 'disabled' : ''}}" bindtap="onSubmit">
+      {{submitting ? '提交中...' : '提交录入'}}
+    </view>
+  </view>
+</view>

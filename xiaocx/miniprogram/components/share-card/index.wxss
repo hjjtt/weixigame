@@ -1,0 +1,72 @@
+.sc-card {
+  background: #fff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, .08);
+  margin: 32rpx;
+}
+.sc-cover {
+  width: 100%;
+  height: 360rpx;
+  background: #F3F4F6;
+}
+.sc-cover image {
+  width: 100%;
+  height: 100%;
+}
+.sc-tag {
+  position: absolute;
+  margin: -340rpx 0 0 24rpx;
+  background: rgba(37, 99, 235, .9);
+  color: #fff;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+}
+.sc-title {
+  padding: 24rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+.sc-content {
+  padding: 0 24rpx;
+  font-size: 26rpx;
+  color: #6B7280;
+  line-height: 1.5;
+}
+.sc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+  margin-top: 16rpx;
+  border-top: 1rpx solid #F3F4F6;
+}
+.sc-qr {
+  width: 80rpx;
+  height: 80rpx;
+}
+.sc-brand {
+  font-size: 22rpx;
+  color: #9CA3AF;
+  letter-spacing: 2rpx;
+}
+.sc-actions {
+  display: flex;
+  gap: 16rpx;
+  padding: 0 32rpx 32rpx;
+}
+.sc-btn {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  background: #F3F4F6;
+  color: #4B5563;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+}
+.sc-btn.primary {
+  background: #2563EB;
+  color: #fff;
+}

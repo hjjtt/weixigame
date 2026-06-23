@@ -1,0 +1,102 @@
+<view class="page">
+  <navbar title="卡片详情" show-back="{{true}}" background="#ffffff" color="#1F2937"></navbar>
+
+  <!-- 顶部进度 -->
+  <view class="progress">
+    <text class="progress-text">{{currentIndex + 1}} / {{cards.length}}</text>
+    <view class="progress-bar">
+      <view class="progress-bar-inner"
+            style="width: {{(currentIndex + 1) / cards.length * 100}}%;"></view>
+    </view>
+  </view>
+
+  <!-- 翻转卡片 -->
+  <view class="flip-wrap" bindtap="onFlip">
+    <view class="flip-card {{flipped ? 'flipped' : ''}}">
+      <!-- 正面 -->
+      <view class="face face-front" style="border-top: 12rpx solid {{current.color}}">
+        <view class="subject-tag" style="background: {{current.color}}">{{current.subject}}</view>
+        <view class="front-content">
+          <view class="front-q">Q</view>
+          <view class="front-text">{{current.front}}</view>
+        </view>
+        <view class="flip-hint">点击翻转查看答案 →</view>
+      </view>
+      <!-- 背面 -->
+      <view class="face face-back" style="border-top: 12rpx solid {{current.color}}">
+        <view class="subject-tag" style="background: {{current.color}}">{{current.subject}}</view>
+        <view class="back-content">
+          <view class="back-a">A</view>
+          <view class="back-text">{{current.back}}</view>
+          <view class="terms" wx:if="{{current.terms && current.terms.length}}">
+            <view class="terms-title">关键术语</view>
+            <view class="terms-list">
+              <view class="term" wx:for="{{current.terms}}" wx:key="*this"
+                    style="color: {{current.color}}; border-color: {{current.color}};">
+                {{item}}
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="flip-hint">点击翻回问题 ←</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 上一张 / 下一张 -->
+  <view class="pager">
+    <view class="pager-btn" bindtap="onPrev">
+      <text>‹ 上一张</text>
+    </view>
+    <view class="pager-btn" bindtap="onNext">
+      <text>下一张 ›</text>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="bar-item {{fav ? 'bar-active' : ''}}" bindtap="onFav">
+      <view class="bar-icon">{{fav ? '★' : '☆'}}</view>
+      <view class="bar-text">收藏</view>
+    </view>
+    <view class="bar-item" bindtap="onShare">
+      <view class="bar-icon">↗</view>
+      <view class="bar-text">分享</view>
+    </view>
+    <view class="bar-item {{marked ? 'bar-active' : ''}}"
+          data-type="review"
+          bindtap="onMarkTap">
+      <view class="bar-icon">⚑</view>
+      <view class="bar-text">标记</view>
+    </view>
+    <view class="bar-item" data-type="unknown" bindtap="onMarkTap">
+      <view class="bar-icon">?</view>
+      <view class="bar-text">不会</view>
+    </view>
+  </view>
+
+  <!-- 分享面板（弹层） -->
+  <view class="share-mask" wx:if="{{showShare}}" bindtap="onCloseShare">
+    <view class="share-panel" catchtap="">
+      <view class="share-title">分享卡片</view>
+      <view class="share-preview">
+        <share-card card-data="{{ { title: current.front, content: current.back, tag: current.subject } }}"></share-card>
+      </view>
+      <view class="share-actions">
+        <view class="share-btn" bindtap="onShareApp">微信好友</view>
+        <view class="share-btn" bindtap="onShareTimeline">朋友圈</view>
+        <view class="share-btn primary" bindtap="onSavePoster">保存海报</view>
+      </view>
+      <view class="share-cancel" bindtap="onCloseShare">取消</view>
+    </view>
+  </view>
+
+  <!-- 标记确认弹窗 -->
+  <confirm-dialog
+    visible="{{showMarkDialog}}"
+    title="{{markType === 'unknown' ? '标记为不会' : '加入复习'}}"
+    content="{{markType === 'unknown' ? '将记录到错题本，方便后续重点复习。' : '将在复习计划中优先安排这张卡片。'}}"
+    bind:cancel="onMarkCancel"
+    bind:confirm="onMarkConfirm">
+  </confirm-dialog>
+</view>

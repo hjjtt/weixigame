@@ -1,0 +1,154 @@
+/* pages/me/coins/index.wxss */
+.page {
+  padding: 24rpx 32rpx 60rpx;
+  min-height: 100vh;
+  background: #F5F7FB;
+}
+
+/* 余额卡片 */
+.balance-card {
+  background: linear-gradient(135deg, #5B8DEF, #7C5CFC);
+  border-radius: 24rpx;
+  padding: 48rpx 40rpx;
+  color: #fff;
+  margin-bottom: 32rpx;
+}
+.balance-label {
+  font-size: 26rpx;
+  opacity: 0.85;
+}
+.balance-row {
+  display: flex;
+  align-items: center;
+  margin-top: 16rpx;
+}
+.coin-icon {
+  font-size: 56rpx;
+  margin-right: 16rpx;
+}
+.balance-num {
+  font-size: 72rpx;
+  font-weight: 700;
+}
+.balance-tip {
+  display: block;
+  font-size: 24rpx;
+  opacity: 0.7;
+  margin-top: 16rpx;
+}
+
+/* 段落 */
+.section {
+  margin-bottom: 32rpx;
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1F2937;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+/* 获取方式 */
+.method-list {
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+.method-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+.method-item:last-child {
+  border-bottom: none;
+}
+.method-icon {
+  font-size: 44rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+.method-info {
+  flex: 1;
+  min-width: 0;
+}
+.method-title {
+  font-size: 28rpx;
+  color: #1F2937;
+  display: block;
+}
+.method-desc {
+  font-size: 22rpx;
+  color: #9CA3AF;
+  margin-top: 4rpx;
+  display: block;
+}
+.method-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+.method-reward {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #F59E0B;
+}
+.method-status {
+  font-size: 22rpx;
+  color: #5B8DEF;
+  margin-top: 4rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  background: #EBF2FF;
+}
+.method-status.done {
+  color: #9CA3AF;
+  background: #F3F4F6;
+}
+
+/* 记录列表 */
+.record-list {
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+.record-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+.record-item:last-child {
+  border-bottom: none;
+}
+.record-info {
+  flex: 1;
+  min-width: 0;
+}
+.record-title {
+  font-size: 28rpx;
+  color: #1F2937;
+  display: block;
+}
+.record-time {
+  font-size: 22rpx;
+  color: #9CA3AF;
+  display: block;
+  margin-top: 4rpx;
+}
+.record-cost {
+  font-size: 30rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+.record-cost.gain {
+  color: #26AD66;
+}
+.record-cost.spend {
+  color: #E85D75;
+}

@@ -1,0 +1,128 @@
+<navbar title="帮助中心" show-back="{{true}}" />
+
+<view class="feedback-page">
+
+  <!-- Tab 切换 -->
+  <view class="tabs">
+    <view
+      class="tab {{activeTab === 0 ? 'active' : ''}}"
+      data-tab="0"
+      bindtap="onSwitchTab"
+    >使用指南</view>
+    <view
+      class="tab {{activeTab === 1 ? 'active' : ''}}"
+      data-tab="1"
+      bindtap="onSwitchTab"
+    >常见问题</view>
+    <view
+      class="tab {{activeTab === 2 ? 'active' : ''}}"
+      data-tab="2"
+      bindtap="onSwitchTab"
+    >联系客服</view>
+    <view class="tab-indicator" style="left: {{activeTab * 33.33}}%"></view>
+  </view>
+
+  <!-- 使用指南 -->
+  <scroll-view class="content-scroll" scroll-y wx:if="{{activeTab === 0}}">
+    <view class="content-wrap">
+      <block wx:for="{{guides}}" wx:key="id">
+        <view class="guide-card">
+          <view class="guide-head">
+            <text class="guide-icon">{{item.icon}}</text>
+            <text class="guide-title">{{item.title}}</text>
+          </view>
+          <view class="guide-body">{{item.content}}</view>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <!-- 常见问题 -->
+  <scroll-view class="content-scroll" scroll-y wx:if="{{activeTab === 1}}">
+    <view class="content-wrap">
+      <block wx:for="{{faqs}}" wx:key="id">
+        <view class="faq-card {{item.expanded ? 'expanded' : ''}}" data-id="{{item.id}}" bindtap="onToggleFaq">
+          <view class="faq-head">
+            <text class="faq-icon">Q</text>
+            <text class="faq-question">{{item.q}}</text>
+            <text class="faq-arrow {{item.expanded ? 'up' : ''}}">›</text>
+          </view>
+          <view wx:if="{{item.expanded}}" class="faq-answer">
+            <text class="faq-answer-icon">A</text>
+            <text class="faq-answer-text">{{item.a}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <!-- 联系客服 -->
+  <scroll-view class="content-scroll" scroll-y wx:if="{{activeTab === 2}}">
+    <view class="content-wrap">
+      <view class="contact-header">
+        <view class="contact-icon-wrap">🎧</view>
+        <view class="contact-title">需要帮助？</view>
+        <view class="contact-subtitle">选择以下方式联系我们，我们将竭诚为您服务</view>
+      </view>
+
+      <block wx:for="{{contactMethods}}" wx:key="action">
+        <view class="contact-card" data-action="{{item.action}}" bindtap="onTapContact">
+          <text class="contact-card-icon">{{item.icon}}</text>
+          <view class="contact-card-info">
+            <text class="contact-card-name">{{item.name}}</text>
+            <text class="contact-card-desc">{{item.desc}}</text>
+          </view>
+          <text class="contact-arrow">›</text>
+        </view>
+      </block>
+
+      <!-- 工作时间 -->
+      <view class="work-time">
+        <view class="work-time-title">服务时间</view>
+        <view class="work-time-row">
+          <text class="work-time-label">在线客服</text>
+          <text class="work-time-val">周一至周五 9:00 - 18:00</text>
+        </view>
+        <view class="work-time-row">
+          <text class="work-time-label">邮件回复</text>
+          <text class="work-time-val">1 - 3 个工作日</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>
+
+<!-- 模拟客服对话弹层 -->
+<view class="cs-mask" wx:if="{{showCustomerService}}">
+  <view class="cs-panel">
+    <view class="cs-header">
+      <text class="cs-title">在线客服</text>
+      <text class="cs-close" bindtap="onCloseCs">✕</text>
+    </view>
+
+    <scroll-view class="cs-messages" scroll-y scroll-into-view="cs-{{csMessages.length - 1}}">
+      <block wx:for="{{csMessages}}" wx:key="index" wx:for-index="idx">
+        <view id="cs-{{idx}}" class="cs-row {{item.role === 'user' ? 'cs-row-user' : 'cs-row-ai'}}">
+          <view class="cs-avatar" wx:if="{{item.role === 'ai'}}">客服</view>
+          <view class="cs-bubble {{item.role === 'user' ? 'cs-bubble-user' : 'cs-bubble-ai'}}">
+            <text wx:if="{{item.loading}}" class="cs-loading">正在输入...</text>
+            <text wx:else>{{item.content}}</text>
+          </view>
+          <view class="cs-avatar cs-avatar-user" wx:if="{{item.role === 'user'}}">我</view>
+        </view>
+      </block>
+    </scroll-view>
+
+    <view class="cs-input-bar">
+      <input
+        class="cs-input"
+        placeholder="输入您的问题..."
+        value="{{csInput}}"
+        bindinput="onCsInput"
+        bindconfirm="onCsSend"
+        confirm-type="send"
+      />
+      <view class="cs-send" bindtap="onCsSend">发送</view>
+    </view>
+  </view>
+</view>

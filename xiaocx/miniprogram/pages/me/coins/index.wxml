@@ -1,0 +1,47 @@
+<!--pages/me/coins/index.wxml — 学习金币-->
+<navbar title="学习金币" />
+
+<view class="page">
+  <!-- 余额卡片 -->
+  <view class="balance-card">
+    <text class="balance-label">当前金币</text>
+    <view class="balance-row">
+      <text class="coin-icon">🪙</text>
+      <text class="balance-num">{{balance}}</text>
+    </view>
+    <text class="balance-tip">每日签到、复习、邀请均可获得金币</text>
+  </view>
+
+  <!-- 获取方式 -->
+  <view class="section">
+    <text class="section-title">获取金币</text>
+    <view class="method-list">
+      <view class="method-item" wx:for="{{earnMethods}}" wx:key="id" data-id="{{item.id}}" bindtap="onEarn">
+        <text class="method-icon">{{item.icon}}</text>
+        <view class="method-info">
+          <text class="method-title">{{item.title}}</text>
+          <text class="method-desc">{{item.desc}}</text>
+        </view>
+        <view class="method-right">
+          <text class="method-reward">{{item.reward}}</text>
+          <text class="method-status {{item.done ? 'done' : ''}}">{{item.done ? '已领取' : '领取'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 兑换记录 -->
+  <view class="section">
+    <text class="section-title">收支记录</text>
+    <view class="record-list" wx:if="{{exchangeRecords.length}}">
+      <view class="record-item" wx:for="{{exchangeRecords}}" wx:key="id">
+        <view class="record-info">
+          <text class="record-title">{{item.title}}</text>
+          <text class="record-time">{{item.timeStr}}</text>
+        </view>
+        <text class="record-cost {{item.cost > 0 ? 'gain' : 'spend'}}">{{item.costStr}}</text>
+      </view>
+    </view>
+    <empty wx:else text="暂无记录" />
+  </view>
+</view>

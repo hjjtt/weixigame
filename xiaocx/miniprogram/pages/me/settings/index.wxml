@@ -1,0 +1,164 @@
+<navbar title="设置" show-back="{{true}}" />
+
+<view class="settings-page">
+
+  <!-- 外观与显示 -->
+  <view class="group-title">外观与显示</view>
+  <view class="card">
+    <!-- 深色模式 -->
+    <view class="item">
+      <view class="item-left">
+        <svg-icon class="item-icon" name="moon" size="md" />
+        <text class="item-label">深色模式</text>
+      </view>
+      <view class="switch {{darkMode ? 'on' : ''}}" bindtap="onToggleDark">
+        <view class="switch-knob {{darkMode ? 'on' : ''}}"></view>
+      </view>
+    </view>
+    <!-- 字体大小 -->
+    <view class="item" data-type="fontSize" bindtap="onShowPicker">
+      <view class="item-left">
+        <svg-icon class="item-icon" name="font" size="md" />
+        <text class="item-label">字体大小</text>
+      </view>
+      <view class="item-right">
+        <text class="item-value">{{fontSizeList[fontSizeIndex].label}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 学习设置 -->
+  <view class="group-title">学习设置</view>
+  <view class="card">
+    <!-- 复习提醒 -->
+    <view class="item" data-type="remind" bindtap="onShowPicker">
+      <view class="item-left">
+        <svg-icon class="item-icon" name="clock" size="md" />
+        <text class="item-label">复习提醒</text>
+      </view>
+      <view class="item-right">
+        <text class="item-value">{{remindList[remindIndex].label}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <!-- AI 模型 -->
+    <view class="item" data-type="aiModel" bindtap="onShowPicker">
+      <view class="item-left">
+        <svg-icon class="item-icon" name="robot" size="md" />
+        <text class="item-label">AI 模型</text>
+      </view>
+      <view class="item-right">
+        <text class="item-value">{{aiModelList[aiModelIndex].name}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 其他 -->
+  <view class="group-title">其他</view>
+  <view class="card">
+    <!-- 语言 -->
+    <view class="item" data-type="lang" bindtap="onShowPicker">
+      <view class="item-left">
+        <svg-icon class="item-icon" name="globe" size="md" />
+        <text class="item-label">语言</text>
+      </view>
+      <view class="item-right">
+        <text class="item-value">{{langList[langIndex].label}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <!-- 清除缓存 -->
+    <view class="item" bindtap="onShowClear">
+      <view class="item-left">
+        <svg-icon class="item-icon" name="trash" size="md" />
+        <text class="item-label">清除缓存</text>
+      </view>
+      <view class="item-right">
+        <text class="item-value">{{cacheSize}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tip">部分设置重启后生效</view>
+</view>
+
+<!-- 字体大小选择 -->
+<view class="picker-mask" wx:if="{{fontSizeShow}}">
+  <view class="picker-wrap" catchtap="onPickerTap">
+    <view class="picker-title">字体大小</view>
+    <view class="picker-list">
+      <view wx:for="{{fontSizeList}}" wx:key="value"
+            class="picker-item {{fontSizeIndex === index ? 'active' : ''}}"
+            data-index="{{index}}" bindtap="onPickFontSize">
+        <text>{{item.label}}</text>
+        <text wx:if="{{fontSizeIndex === index}}" class="check">✓</text>
+      </view>
+    </view>
+    <view class="picker-close" data-type="fontSize" bindtap="onShowPicker">取消</view>
+  </view>
+</view>
+
+<!-- 复习提醒选择 -->
+<view class="picker-mask" wx:if="{{remindShow}}">
+  <view class="picker-wrap" catchtap="onPickerTap">
+    <view class="picker-title">复习提醒</view>
+    <view class="picker-list">
+      <view wx:for="{{remindList}}" wx:key="value"
+            class="picker-item {{remindIndex === index ? 'active' : ''}}"
+            data-index="{{index}}" bindtap="onPickRemind">
+        <text>{{item.label}}</text>
+        <text wx:if="{{remindIndex === index}}" class="check">✓</text>
+      </view>
+    </view>
+    <view class="picker-close" bindtap="onPickerTap">取消</view>
+  </view>
+</view>
+
+<!-- AI 模型选择 -->
+<view class="picker-mask" wx:if="{{aiModelShow}}">
+  <view class="picker-wrap" catchtap="onPickerTap">
+    <view class="picker-title">AI 模型</view>
+    <view class="picker-list">
+      <view wx:for="{{aiModelList}}" wx:key="key"
+            class="picker-item {{aiModelIndex === index ? 'active' : ''}}"
+            data-index="{{index}}" bindtap="onPickAiModel">
+        <view class="picker-main">
+          <text class="picker-name">{{item.name}}</text>
+          <text class="picker-desc">{{item.desc}}</text>
+        </view>
+        <text wx:if="{{aiModelIndex === index}}" class="check">✓</text>
+      </view>
+    </view>
+    <view class="picker-close" bindtap="onPickerTap">取消</view>
+  </view>
+</view>
+
+<!-- 语言选择 -->
+<view class="picker-mask" wx:if="{{langShow}}">
+  <view class="picker-wrap" catchtap="onPickerTap">
+    <view class="picker-title">语言</view>
+    <view class="picker-list">
+      <view wx:for="{{langList}}" wx:key="value"
+            class="picker-item {{langIndex === index ? 'active' : ''}}"
+            data-index="{{index}}" bindtap="onPickLang">
+        <text>{{item.label}}</text>
+        <text wx:if="{{langIndex === index}}" class="check">✓</text>
+      </view>
+    </view>
+    <view class="picker-close" bindtap="onPickerTap">取消</view>
+  </view>
+</view>
+
+<!-- 清除缓存确认 -->
+<confirm-dialog
+  visible="{{showClearDialog}}"
+  title="提示"
+  content="清除缓存将删除所有本地数据（登录信息、学习进度等），确定继续吗？"
+  confirm-text="清除"
+  cancel-text="取消"
+  bind:cancel="onCancelClear"
+  bind:confirm="onConfirmClear"
+/>

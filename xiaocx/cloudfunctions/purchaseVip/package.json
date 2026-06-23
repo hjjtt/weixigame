@@ -1,0 +1,9 @@
+{
+  "name": "purchaseVip",
+  "version": "1.0.0",
+  "description": "VIP 会员购买：创建订单/模拟支付/更新会员状态",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

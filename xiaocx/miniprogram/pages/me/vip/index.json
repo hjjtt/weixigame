@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "会员中心",
+  "navigationBarBackgroundColor": "#1A1A2E",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#F5F7FB",
+  "usingComponents": {
+    "navbar": "/components/navbar/index",
+    "confirm-dialog": "/components/confirm-dialog/index"
+  }
+}

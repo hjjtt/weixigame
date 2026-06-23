@@ -1,0 +1,11 @@
+{
+  "name": "updateRecord",
+  "version": "1.0.0",
+  "description": "更新笔记/总结/卡片记录（仅本人/管理员）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  },
+  "author": "Zhiji Team",
+  "license": "MIT"
+}

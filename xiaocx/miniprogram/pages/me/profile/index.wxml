@@ -1,0 +1,74 @@
+<privacy-modal id="privacyModal" />
+<navbar title="编辑资料" show-back="{{true}}" />
+
+<view class="profile-page">
+
+  <!-- 头像 -->
+  <view class="section avatar-section">
+    <view class="section-label">头像</view>
+    <view class="avatar avatar-xl" bindtap="onChangeAvatar">
+      <image wx:if="{{avatarUrl}}" src="{{avatarUrl}}" mode="aspectFill" class="avatar-img"></image>
+      <text wx:else>{{initial}}</text>
+      <view class="camera-icon">📷</view>
+    </view>
+  </view>
+
+  <!-- 昵称 -->
+  <view class="section">
+    <view class="section-label">昵称</view>
+    <input class="profile-input"
+           value="{{nickName}}"
+           placeholder="请输入昵称"
+           maxlength="20"
+           bindinput="onNickInput" />
+  </view>
+
+  <!-- 年级 -->
+  <view class="section" bindtap="onOpenGrade">
+    <view class="section-label">年级</view>
+    <view class="row">
+      <text class="row-value">{{grades[gradeIndex]}}</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 学科偏好 -->
+  <view class="section">
+    <view class="section-label">
+      学科偏好
+      <text class="section-hint">（多选，最多 5 门）</text>
+    </view>
+    <view class="tag-grid">
+      <view wx:for="{{subjects}}"
+            wx:key="key"
+            class="subj-tag {{selectedSubjects.indexOf(item.key) >= 0 ? 'active' : ''}}"
+            style="--tag-color: {{item.color}}"
+            data-key="{{item.key}}"
+            bindtap="onToggleSubject">
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="save-btn {{canSave ? '' : 'btn-disabled'}}" bindtap="onSave">
+    <text>保存</text>
+  </view>
+</view>
+
+<!-- 年级选择弹层 -->
+<view class="picker-mask" wx:if="{{showGradePicker}}" bindtap="onCloseGrade">
+  <view class="picker-wrap" catchtap="onPickerTap">
+    <view class="picker-title">选择年级</view>
+    <view class="picker-list">
+      <view wx:for="{{grades}}"
+            wx:key="*this"
+            class="picker-item {{gradeIndex === index ? 'active' : ''}}"
+            data-index="{{index}}"
+            bindtap="onPickGrade">
+        <text>{{item}}</text>
+        <text wx:if="{{gradeIndex === index}}" class="check">✓</text>
+      </view>
+    </view>
+    <view class="picker-close" bindtap="onCloseGrade">取消</view>
+  </view>
+</view>

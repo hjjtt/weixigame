@@ -1,0 +1,214 @@
+page { background: #f5f6f8; }
+
+/* 周期切换 */
+.period-bar {
+  display: flex;
+  background: #ffffff;
+  padding: 20rpx 32rpx;
+  border-bottom: 1rpx solid #F0F1F5;
+}
+.period-tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 28rpx;
+  color: #6B7280;
+  border-radius: 12rpx;
+  transition: all .2s;
+}
+.period-active {
+  background: #4A90E2;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.state-wrap { padding-top: 80rpx; }
+.content { padding: 20rpx 24rpx 48rpx; }
+
+/* 数据卡片（2x2） */
+.stat-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+.stat-card {
+  width: calc(50% - 8rpx);
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+.stat-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #ffffff;
+}
+.stat-value {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1F2937;
+}
+.stat-label {
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+/* 通用 section */
+.section {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 24rpx;
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1F2937;
+  margin-bottom: 28rpx;
+}
+
+/* 饼图 */
+.pie-wrap {
+  display: flex;
+  align-items: center;
+  gap: 40rpx;
+}
+.pie-chart {
+  width: 280rpx;
+  height: 280rpx;
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+.pie-inner {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 140rpx;
+  height: 140rpx;
+  background: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pie-label {
+  font-size: 24rpx;
+  color: #6B7280;
+  font-weight: 600;
+}
+.pie-legend {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.legend-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 4rpx;
+  flex-shrink: 0;
+}
+.legend-name {
+  font-size: 26rpx;
+  color: #374151;
+  flex: 1;
+}
+.legend-pct {
+  font-size: 26rpx;
+  color: #6B7280;
+  font-weight: 600;
+}
+
+/* 柱状图 */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 8rpx;
+  height: 320rpx;
+  padding-top: 24rpx;
+}
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  height: 100%;
+}
+.bar-val {
+  font-size: 20rpx;
+  color: #6B7280;
+  flex-shrink: 0;
+}
+.bar-track {
+  flex: 1;
+  width: 100%;
+  background: #F0F1F5;
+  border-radius: 8rpx 8rpx 0 0;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.bar-fill {
+  width: 100%;
+  background: linear-gradient(180deg, #4A90E2, #6CB4EE);
+  border-radius: 8rpx 8rpx 0 0;
+  transition: height .5s ease;
+}
+.bar-label {
+  font-size: 22rpx;
+  color: #6B7280;
+  flex-shrink: 0;
+}
+
+/* 掌握度条形图 */
+.mastery-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+.mastery-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.mastery-label {
+  width: 200rpx;
+  font-size: 24rpx;
+  color: #374151;
+  flex-shrink: 0;
+}
+.mastery-bar {
+  flex: 1;
+  height: 24rpx;
+  background: #F0F1F5;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+.mastery-fill {
+  height: 100%;
+  border-radius: 12rpx;
+  transition: width .5s ease;
+}
+.mastery-num {
+  width: 100rpx;
+  text-align: right;
+  font-size: 24rpx;
+  color: #6B7280;
+  flex-shrink: 0;
+}

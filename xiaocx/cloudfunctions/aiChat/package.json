@@ -1,0 +1,12 @@
+{
+  "name": "aiChat",
+  "version": "1.0.0",
+  "description": "AI 对话 + 会话持久化（ModelScope OpenAI 兼容协议，MiniMax-M3）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "openai": "^4.28.0"
+  },
+  "author": "Zhiji Team",
+  "license": "MIT"
+}

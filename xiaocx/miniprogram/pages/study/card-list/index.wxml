@@ -1,0 +1,63 @@
+<view class="page">
+  <navbar title="知识卡片" show-back="{{true}}" background="#ffffff" color="#1F2937"></navbar>
+
+  <!-- 标签栏 -->
+  <view class="tabs">
+    <view wx:for="{{tabs}}" wx:key="key"
+          class="tab {{activeTab === item.key ? 'tab-active' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="onTabChange">
+      <text>{{item.name}}</text>
+      <view wx:if="{{activeTab === item.key}}" class="tab-line"></view>
+    </view>
+  </view>
+
+  <!-- 加载/空状态 -->
+  <view wx:if="{{loading}}" class="state-wrap">
+    <loading show="{{true}}" type="spinner" text="加载中..."></loading>
+  </view>
+
+  <view wx:elif="{{leftList.length === 0 && rightList.length === 0}}" class="state-wrap">
+    <empty text="暂无相关卡片"></empty>
+  </view>
+
+  <!-- 瀑布流双列 -->
+  <view wx:else class="grid">
+    <view class="col">
+      <view wx:for="{{leftList}}" wx:key="id"
+            class="card"
+            data-id="{{item.id}}"
+            bindtap="onCardTap"
+            style="border-top: 6rpx solid {{item.color}}">
+        <view class="card-subject" style="color: {{item.color}}">{{item.subjectName}}</view>
+        <view class="card-front">{{item.front}}</view>
+        <view class="card-footer">
+          <view class="card-time">{{item.ts}}</view>
+          <view class="fav-btn {{item.fav ? 'fav-on' : ''}}"
+                data-id="{{item.id}}"
+                catchtap="onFavTap">
+            <text>{{item.fav ? '★' : '☆'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="col">
+      <view wx:for="{{rightList}}" wx:key="id"
+            class="card"
+            data-id="{{item.id}}"
+            bindtap="onCardTap"
+            style="border-top: 6rpx solid {{item.color}}">
+        <view class="card-subject" style="color: {{item.color}}">{{item.subjectName}}</view>
+        <view class="card-front">{{item.front}}</view>
+        <view class="card-footer">
+          <view class="card-time">{{item.ts}}</view>
+          <view class="fav-btn {{item.fav ? 'fav-on' : ''}}"
+                data-id="{{item.id}}"
+                catchtap="onFavTap">
+            <text>{{item.fav ? '★' : '☆'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,79 @@
+<view class="page">
+  <navbar title="学习统计" show-back="{{true}}" background="#ffffff" color="#1F2937"></navbar>
+
+  <!-- 周期切换 -->
+  <view class="period-bar">
+    <view wx:for="{{periodTabs}}" wx:key="key"
+          class="period-tab {{activePeriod === item.key ? 'period-active' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="onPeriodChange">
+      {{item.name}}
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="state-wrap">
+    <loading show="{{true}}" type="spinner" text="加载中..."></loading>
+  </view>
+
+  <view wx:else class="content">
+    <!-- 数据卡片 -->
+    <view class="stat-cards">
+      <view class="stat-card" wx:for="{{statCards}}" wx:key="label">
+        <view class="stat-icon" style="background: {{item.color}};">
+          <text>{{item.icon}}</text>
+        </view>
+        <view class="stat-value">{{item.value}}</view>
+        <view class="stat-label">{{item.label}}</view>
+      </view>
+    </view>
+
+    <!-- 学科分布（纯 CSS 饼图） -->
+    <view class="section">
+      <view class="section-title">学科分布</view>
+      <view class="pie-wrap">
+        <view class="pie-chart" style="{{pieStyle}}">
+          <view class="pie-inner">
+            <text class="pie-label">总览</text>
+          </view>
+        </view>
+        <view class="pie-legend">
+          <view wx:for="{{pieData}}" wx:key="name" class="legend-item">
+            <view class="legend-dot" style="background: {{item.color}};"></view>
+            <text class="legend-name">{{item.name}}</text>
+            <text class="legend-pct">{{item.percent}}%</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 7 天柱状图 -->
+    <view class="section">
+      <view class="section-title">每日学习时长（分钟）</view>
+      <view class="bar-chart">
+        <view wx:for="{{barChart}}" wx:key="label" class="bar-col">
+          <text class="bar-val">{{item.value}}</text>
+          <view class="bar-track">
+            <view class="bar-fill" style="height: {{item.height}};"></view>
+          </view>
+          <text class="bar-label">周{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 掌握度分布条形图 -->
+    <view class="section">
+      <view class="section-title">掌握度分布</view>
+      <view class="mastery-list">
+        <view wx:for="{{masteryData}}" wx:key="level" class="mastery-row">
+          <view class="mastery-label">{{item.label}}</view>
+          <view class="mastery-bar">
+            <view class="mastery-fill"
+                  style="width: {{item.percent}}%; background: {{item.color}};"></view>
+          </view>
+          <view class="mastery-num">{{item.count}} 张</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

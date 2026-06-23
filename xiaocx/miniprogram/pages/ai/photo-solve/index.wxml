@@ -1,0 +1,113 @@
+<view class="page">
+  <privacy-modal id="privacyModal" />
+  <!-- 顶部区域：拍照 / 选图 -->
+  <view class="capture-area">
+    <view class="capture-box" wx:if="{{!hasImage}}">
+      <view class="capture-icon">📸</view>
+      <view class="capture-title">选择题目图片</view>
+      <view class="capture-hint">支持数学题、物理题、化学题等</view>
+      <view class="capture-actions">
+        <view class="capture-btn primary" bindtap="onChooseAlbum">
+          <text class="btn-icon">🖼</text>
+          <text>选择图片</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 已选图：预览 -->
+    <view class="preview-box" wx:else>
+      <image
+        class="preview-img"
+        src="{{imageUrl}}"
+        mode="aspectFit"
+        bindtap="onPreviewImage"
+      ></image>
+      <view class="preview-clear" bindtap="onClearImage">
+        <text>✕</text>
+      </view>
+      <view class="preview-actions">
+        <view class="capture-btn" bindtap="onChooseAlbum" style="flex:1;">
+          <text>重新选择</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 开始解析按钮 -->
+  <view class="action-bar" wx:if="{{hasImage && status !== 'done'}}">
+    <view
+      class="parse-btn {{status === 'parsing' ? 'parse-btn-disabled' : ''}}"
+      bindtap="onStartParse"
+    >
+      <text wx:if="{{status === 'idle'}}">🔍 开始解析</text>
+      <text wx:elif="{{status === 'parsing'}}">{{statusText}}</text>
+    </view>
+  </view>
+
+  <!-- loading -->
+  <view class="parsing-wrap" wx:if="{{status === 'parsing'}}">
+    <loading show="{{true}}" type="spinner" text="AI 正在识别…"></loading>
+  </view>
+
+  <!-- 解析结果 -->
+  <view class="result-section" wx:if="{{status === 'done' && result}}">
+    <!-- 标签行 -->
+    <view class="tag-row">
+      <view class="tag tag-subject">{{result.subject}}</view>
+      <view class="tag tag-difficulty">{{result.difficulty}}</view>
+      <view class="tag-row-right" bindtap="onCopyText">
+        <text class="copy-link">📋 复制文字</text>
+      </view>
+    </view>
+
+    <!-- 识别文字 -->
+    <view class="result-card">
+      <view class="card-title">📝 识别结果</view>
+      <view class="recognized-text">{{result.recognizedText}}</view>
+    </view>
+
+    <!-- 解题步骤 -->
+    <view class="result-card">
+      <view class="card-title">📐 解题步骤</view>
+      <view class="steps-list">
+        <view class="step-item" wx:for="{{result.steps}}" wx:key="title">
+          <view class="step-num">{{idx + 1}}</view>
+          <view class="step-content">
+            <view class="step-title">{{item.title}}</view>
+            <view class="step-text">{{item.content}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 答案 -->
+    <view class="result-card answer-card">
+      <view class="card-title">✅ 答案</view>
+      <view class="answer-text">{{result.answer}}</view>
+    </view>
+
+    <!-- 知识点标签 -->
+    <view class="kp-section">
+      <view class="kp-title">🏷 相关知识点</view>
+      <view class="kp-tags">
+        <view class="kp-tag" wx:for="{{result.knowledgePoints}}" wx:key="*this">
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部操作 -->
+    <view class="result-actions">
+      <view class="result-btn" bindtap="onCopyAll">📋 复制全部</view>
+      <view class="result-btn primary" bindtap="onSaveCard">🃏 保存为卡片</view>
+    </view>
+  </view>
+
+  <!-- AI 内容版权与免责提示（任务书模块3-版权规范） -->
+  <view class="ai-disclaimer">
+    <text>🤖 以上内容由 AI 识别生成，仅供参考，不构成专业意见。</text>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view style="height: 60rpx;"></view>
+</view>

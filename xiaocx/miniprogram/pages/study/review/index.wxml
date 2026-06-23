@@ -1,0 +1,110 @@
+<view class="page">
+  <navbar title="复习模式" show-back="{{true}}"></navbar>
+  <loading show="{{loading}}" type="spinner" text="加载中..."></loading>
+
+  <!-- 复习中 -->
+  <block wx:if="{{currentCard && !finished && !loading}}">
+    <!-- 进度条 -->
+    <view class="progress-header">
+      <view class="progress-text">{{currentIndex + 1}} / {{total}}</view>
+      <view class="progress-bar-wrap">
+        <view class="progress-bar" style="width: {{(currentIndex + 1) / total * 100}}%;"></view>
+      </view>
+    </view>
+
+    <!-- 学科标签 -->
+    <view class="card-subject">
+      <view class="subject-tag" style="background: {{currentCard.subjectColor}};">
+        {{currentCard.subjectName}}
+      </view>
+    </view>
+
+    <!-- 翻卡容器 -->
+    <view class="flip-container {{flipped ? 'flipped' : ''}}" bindtap="onFlip">
+      <!-- 正面（题目） -->
+      <view class="flip-card front">
+        <view class="card-label">题目</view>
+        <view class="card-question">{{currentCard.question}}</view>
+        <view class="flip-hint">点击翻转查看答案 ↓</view>
+      </view>
+
+      <!-- 背面（答案 + 解析） -->
+      <view class="flip-card back">
+        <view class="card-label">答案</view>
+        <view class="card-answer">{{currentCard.answer}}</view>
+        <view class="card-steps-title">解析过程：</view>
+        <view class="card-steps">
+          <view class="step" wx:for="{{currentCard.steps}}" wx:key="index">
+            <view class="step-num">{{index + 1}}</view>
+            <view class="step-text">{{item}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 星级评分（翻到背面才出现） -->
+    <view class="rating-area {{flipped ? 'show' : ''}}">
+      <view class="rating-label">掌握程度评分：</view>
+      <view class="rating-stars">
+        <view wx:for="{{5}}" wx:key="*this"
+              class="star {{selectedStar > index ? 'on' : ''}}"
+              data-star="{{index + 1}}" bindtap="onStarSelect">
+          ★
+        </view>
+      </view>
+      <view class="rating-text" wx:if="{{selectedStar > 0}}">
+        {{selectedStar === 1 ? '陌生' : selectedStar === 2 ? '了解' : selectedStar === 3 ? '熟悉' : selectedStar === 4 ? '掌握' : '精通'}}
+      </view>
+    </view>
+
+    <!-- 底部导航 -->
+    <view class="nav-bar">
+      <view class="nav-btn {{currentIndex === 0 ? 'disabled' : ''}}" bindtap="onPrev">
+        ← 上一题
+      </view>
+      <view class="nav-btn primary {{!rated ? 'disabled' : ''}}" bindtap="onNext">
+        {{currentIndex + 1 >= total ? '完成' : '下一题 →'}}
+      </view>
+    </view>
+  </block>
+
+  <!-- 完成统计 -->
+  <block wx:if="{{finished && stats}}">
+    <view class="finish-wrap">
+      <view class="finish-icon">🎉</view>
+      <view class="finish-title">复习完成！</view>
+      <view class="finish-subtitle">本次复习 {{stats.total}} 道题</view>
+
+      <view class="stats-grid">
+        <view class="stat-item">
+          <view class="stat-num">{{stats.totalStars}}</view>
+          <view class="stat-label">总星数</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-num">{{stats.accuracy}}%</view>
+          <view class="stat-label">正确率</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-num">{{stats.avgStars}}</view>
+          <view class="stat-label">平均星</view>
+        </view>
+      </view>
+
+      <view class="distribution-title">掌握度分布</view>
+      <view class="distribution-list">
+        <view class="dis-row" wx:for="{{stats.labels}}" wx:key="*this">
+          <view class="dis-label">{{item}}</view>
+          <view class="dis-bar-wrap">
+            <view class="dis-bar" style="width: {{stats.distribution[index] / stats.total * 100}}%;"></view>
+          </view>
+          <view class="dis-count">{{stats.distribution[index]}}</view>
+        </view>
+      </view>
+
+      <view class="finish-actions">
+        <view class="finish-btn" bindtap="onRestart">再来一轮</view>
+        <view class="finish-btn primary" bindtap="onGoBack">返回</view>
+      </view>
+    </view>
+  </block>
+</view>

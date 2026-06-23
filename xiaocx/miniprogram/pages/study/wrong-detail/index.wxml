@@ -1,0 +1,109 @@
+<view class="page">
+  <navbar title="错题详情" show-back="{{true}}"></navbar>
+  <loading show="{{loading}}" type="spinner" text="加载中..."></loading>
+
+  <block wx:if="{{detail && !loading}}">
+    <!-- 学科标签 + 时间 -->
+    <view class="top-bar">
+      <view class="tag" style="background: {{subjectColor}};">{{subjectName}}</view>
+      <text class="time">{{detail.createdAt ? '' : ''}}</text>
+    </view>
+
+    <!-- 题目图片占位 -->
+    <view class="image-box">
+      <image wx:if="{{detail.image}}" src="{{detail.image}}" mode="widthFix" class="q-img"></image>
+      <view wx:else class="img-placeholder">
+        <text class="placeholder-icon">📷</text>
+        <text class="placeholder-text">暂无题目图片</text>
+      </view>
+    </view>
+
+    <!-- 题目文本 -->
+    <view class="section">
+      <view class="section-title">题目</view>
+      <view class="section-body">{{detail.question}}</view>
+    </view>
+
+    <!-- 我的答案 vs 正确答案 -->
+    <view class="answer-row">
+      <view class="answer-box my">
+        <view class="answer-label">我的答案</view>
+        <view class="answer-text">{{detail.myAnswer}}</view>
+      </view>
+      <view class="answer-box correct">
+        <view class="answer-label">正确答案</view>
+        <view class="answer-text">{{detail.correctAnswer}}</view>
+      </view>
+    </view>
+
+    <!-- AI 解析 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="title-icon">🤖</text> AI 解析
+      </view>
+      <view class="steps">
+        <view class="step" wx:for="{{detail.aiSteps}}" wx:key="index">
+          <view class="step-num">{{index + 1}}</view>
+          <view class="step-text">{{item}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 相似题 -->
+    <view class="section">
+      <view class="section-title">相似题练习</view>
+      <view class="similar-list">
+        <view class="similar-item" wx:for="{{detail.similar}}" wx:key="id"
+              data-id="{{item.id}}" bindtap="onSimilarTap">
+          <view class="similar-idx">{{index + 1}}.</view>
+          <view class="similar-content">
+            <view class="similar-q">{{item.question}}</view>
+            <view class="similar-a">答案：{{item.answer}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 掌握度选择 -->
+    <view class="section">
+      <view class="section-title">当前掌握度</view>
+      <picker bindchange="onMasteryChange" value="{{masteryIndex}}" range="{{masteryOptions}}">
+        <view class="mastery-picker">
+          <view class="mastery-stars">
+            <text wx:for="{{masteryOptions}}" wx:key="*this"
+                  class="star {{masteryIndex >= index ? 'on' : ''}}">★</text>
+          </view>
+          <text class="mastery-label">{{masteryOptions[masteryIndex]}}</text>
+          <text class="picker-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 底部操作栏 -->
+    <view class="action-bar">
+      <view class="action-btn {{collected ? 'active' : ''}}" bindtap="onToggleCollect">
+        <text class="action-icon">{{collected ? '★' : '☆'}}</text>
+        <text>{{collected ? '已收藏' : '收藏'}}</text>
+      </view>
+      <view class="action-btn" bindtap="onShare">
+        <text class="action-icon">↗</text>
+        <text>分享</text>
+      </view>
+      <view class="action-btn primary" bindtap="onMarkMastered">
+        <text class="action-icon">✓</text>
+        <text>标记精通</text>
+      </view>
+    </view>
+
+    <view class="action-placeholder"></view>
+  </block>
+
+  <!-- 分享卡片弹出 -->
+  <view class="share-mask" wx:if="{{showShareCard}}" bindtap="onCloseShare">
+    <view class="share-sheet" catchtap="">
+      <share-card card-data="{{shareData}}"
+                  bind:shareapp="onShareApp"
+                  bind:save="onSaveShare"></share-card>
+    </view>
+  </view>
+</view>

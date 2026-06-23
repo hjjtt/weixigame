@@ -1,0 +1,11 @@
+{
+  "name": "getStats",
+  "version": "1.0.0",
+  "description": "学习统计：笔记/总结/卡片/复习/AI 用量",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  },
+  "author": "Zhiji Team",
+  "license": "MIT"
+}

@@ -1,0 +1,147 @@
+/* pages/home/search/index.wxss */
+.search-page {
+  min-height: 100vh;
+  background: #F8FAFC;
+  padding-bottom: 60rpx;
+  padding-top: 180rpx;
+}
+
+/* 顶部搜索栏 */
+.search-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  padding: 24rpx 24rpx 20rpx;
+  background: #fff;
+  border-bottom: 1rpx solid #F0F1F5;
+}
+.search-input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  padding: 0 20rpx;
+  background: #F3F4F6;
+  border-radius: 36rpx;
+}
+.search-icon { margin-right: 12rpx; }
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1F2937;
+}
+.search-clear {
+  font-size: 36rpx;
+  color: #9CA3AF;
+  padding: 0 8rpx;
+}
+.search-cancel {
+  margin-left: 20rpx;
+  font-size: 30rpx;
+  color: #2563EB;
+}
+
+/* 块 */
+.block {
+  margin: 24rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+}
+.block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+.block-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+.block-action {
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+/* 标签 */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -8rpx;
+}
+.tag {
+  display: flex;
+  align-items: center;
+  margin: 8rpx;
+  padding: 12rpx 24rpx;
+  font-size: 26rpx;
+  border-radius: 9999rpx;
+}
+.tag-history {
+  background: #F3F4F6;
+  color: #4B5563;
+}
+.tag-hot {
+  background: #FFF7E6;
+  color: #D97706;
+}
+.hot-index {
+  display: inline-block;
+  width: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  margin-right: 6rpx;
+}
+.tag-remove {
+  margin-left: 12rpx;
+  color: #9CA3AF;
+  font-size: 28rpx;
+  padding: 0 4rpx;
+}
+
+/* loading & 状态 */
+.loading-state {
+  padding: 80rpx 0;
+  text-align: center;
+  color: #9CA3AF;
+  font-size: 26rpx;
+}
+
+/* 搜索结果列表 */
+.result-list {
+  margin: 24rpx;
+}
+.result-item {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+.result-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+.result-summary {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+  line-height: 1.5;
+}
+.result-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+.result-subject {
+  padding: 4rpx 16rpx;
+  background: #EFF6FF;
+  color: #2563EB;
+  border-radius: 8rpx;
+}

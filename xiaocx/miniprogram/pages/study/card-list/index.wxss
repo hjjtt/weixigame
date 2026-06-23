@@ -1,0 +1,88 @@
+page { background: #f5f6f8; }
+
+.tabs {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  padding: 0 24rpx;
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  border-bottom: 1rpx solid #F0F1F5;
+}
+.tab {
+  position: relative;
+  padding: 24rpx 28rpx;
+  font-size: 28rpx;
+  color: #6B7280;
+}
+.tab-active {
+  color: #1F2937;
+  font-weight: 600;
+}
+.tab-line {
+  position: absolute;
+  left: 50%;
+  bottom: 8rpx;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 6rpx;
+  background: #4A90E2;
+  border-radius: 4rpx;
+}
+
+.state-wrap { padding-top: 60rpx; }
+
+.grid {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 24rpx 40rpx;
+}
+.col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  min-width: 0;
+}
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 24rpx 24rpx 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, .04);
+}
+.card-subject {
+  font-size: 22rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+  letter-spacing: 1rpx;
+}
+.card-front {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #1F2937;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx dashed #F0F1F5;
+}
+.card-time {
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+.fav-btn {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #D1D5DB;
+}
+.fav-on { color: #F59E0B; }

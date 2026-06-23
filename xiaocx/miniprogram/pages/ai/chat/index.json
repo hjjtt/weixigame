@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "AI 对话",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#F5F7FB",
+  "usingComponents": {
+    "navbar": "/components/navbar/index",
+    "loading": "/components/loading/index",
+    "empty": "/components/empty/index",
+    "svg-icon": "/components/svg-icon/index"
+  }
+}

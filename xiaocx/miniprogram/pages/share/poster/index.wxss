@@ -1,0 +1,191 @@
+/* pages/share/poster/index.wxss */
+.poster-page {
+  min-height: 100vh;
+  background: var(--color-bg-page);
+  padding: var(--spacing-md);
+  padding-bottom: 200rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 海报预览 */
+.poster-preview {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: var(--spacing-lg);
+}
+
+.poster-card {
+  width: 600rpx;
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 48rpx 40rpx;
+  box-shadow: 0 8rpx 40rpx rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Logo 区域 */
+.poster-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 40rpx;
+}
+
+.logo-circle {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4A90E2 0%, #6FA8E8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-text {
+  color: #ffffff;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.app-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* 卡片预览 */
+.poster-card-preview {
+  width: 100%;
+  background: var(--color-bg-page);
+  border-radius: var(--radius-md);
+  padding: 32rpx;
+  margin-bottom: 40rpx;
+}
+
+.card-tag {
+  display: inline-block;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 22rpx;
+  padding: 6rpx 20rpx;
+  border-radius: 999rpx;
+  margin-bottom: 16rpx;
+}
+
+.card-title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 16rpx;
+  line-height: 1.4;
+}
+
+.card-summary {
+  display: block;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* 二维码 */
+.qrcode-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.qrcode-box {
+  width: 200rpx;
+  height: 200rpx;
+  border: 2rpx dashed var(--color-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-page);
+}
+
+.qrcode-placeholder {
+  font-size: 28rpx;
+  color: var(--color-text-placeholder);
+}
+
+.qrcode-tip {
+  font-size: 22rpx;
+  color: var(--color-text-placeholder);
+  margin-top: 12rpx;
+}
+
+/* 底部 slogan */
+.poster-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid var(--color-border);
+  width: 100%;
+}
+
+.slogan {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.user-info {
+  font-size: 22rpx;
+  color: var(--color-text-placeholder);
+}
+
+/* 操作按钮 */
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 24rpx;
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  background: #ffffff;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.btn-icon {
+  font-size: 32rpx;
+}
+
+.btn-secondary {
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  border: 1rpx solid var(--color-border);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-disabled {
+  opacity: 0.6;
+}

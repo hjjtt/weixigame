@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "设置",
+  "navigationBarBackgroundColor": "#ffffff",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "navbar": "/components/navbar/index",
+    "confirm-dialog": "/components/confirm-dialog/index",
+    "svg-icon": "/components/svg-icon/index"
+  }
+}

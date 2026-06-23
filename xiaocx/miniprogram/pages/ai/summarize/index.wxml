@@ -1,0 +1,118 @@
+<view class="page">
+  <!-- 输入区域 -->
+  <view class="input-section">
+    <view class="section-header">
+      <view class="section-title">📝 粘贴你的笔记</view>
+      <view class="char-count">{{charCount}} 字</view>
+    </view>
+
+    <textarea
+      class="note-textarea"
+      placeholder="在此粘贴或输入笔记内容…&#10;&#10;支持长文输入，AI 将为你提取核心要点、关键术语和复习问题。"
+      value="{{noteText}}"
+      maxlength="10000"
+      bindinput="onNoteInput"
+      auto-height
+      disabled="{{status === 'summarizing'}}"
+    ></textarea>
+
+    <view class="input-tools">
+      <view class="tool-btn" bindtap="onPaste">📋 粘贴</view>
+      <view class="tool-btn" bindtap="onClearText" wx:if="{{charCount > 0}}">🗑 清空</view>
+    </view>
+  </view>
+
+  <!-- 开始总结按钮 -->
+  <view class="action-bar" wx:if="{{status !== 'done'}}">
+    <view
+      class="summarize-btn {{status === 'summarizing' || charCount < minChars ? 'btn-disabled' : ''}}"
+      bindtap="onStartSummarize"
+    >
+      <text wx:if="{{status === 'idle'}}">✨ 开始总结</text>
+      <text wx:elif="{{status === 'summarizing'}}">正在分析中…</text>
+    </view>
+    <view class="min-hint" wx:if="{{charCount < minChars && charCount > 0}}">
+      还差 {{minChars - charCount}} 字即可开始总结
+    </view>
+  </view>
+
+  <!-- loading -->
+  <view wx:if="{{status === 'summarizing'}}" class="loading-wrap">
+    <loading show="{{true}}" type="spinner" text="AI 正在提炼要点…"></loading>
+  </view>
+
+  <!-- 总结结果 -->
+  <view class="result-section" wx:if="{{status === 'done' && result}}">
+
+    <!-- 统计卡片 -->
+    <view class="stats-bar">
+      <view class="stat-item">
+        <text class="stat-value">{{result.stats.wordCount}}</text>
+        <text class="stat-label">字</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{result.stats.readTime}}</text>
+        <text class="stat-label">分钟阅读</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{result.stats.pointsCount}}</text>
+        <text class="stat-label">个要点</text>
+      </view>
+    </view>
+
+    <!-- 核心要点 -->
+    <view class="card">
+      <view class="card-head">
+        <view class="card-title">🎯 核心要点</view>
+        <view class="card-action" bindtap="onCopyKeyPoints">📋 复制</view>
+      </view>
+      <view class="points-list">
+        <view class="point-item" wx:for="{{result.keyPoints}}" wx:key="title">
+          <view class="point-icon">{{item.icon}}</view>
+          <view class="point-body">
+            <view class="point-title">{{item.title}}</view>
+            <view class="point-content">{{item.content}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 关键术语 -->
+    <view class="card">
+      <view class="card-title">📖 关键术语</view>
+      <view class="terms-list">
+        <view class="term-item" wx:for="{{result.terms}}" wx:key="term">
+          <view class="term-name">{{item.term}}</view>
+          <view class="term-def">{{item.definition}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 复习问题 -->
+    <view class="card">
+      <view class="card-title">❓ 复习问题</view>
+      <view class="review-list">
+        <view class="review-item" wx:for="{{result.reviewQuestions}}" wx:key="question">
+          <view class="review-q">
+            <text class="review-num">Q{{idx + 1}}</text>
+            <text class="review-text">{{item.question}}</text>
+          </view>
+          <view class="review-hint">💡 提示：{{item.hint}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部操作 -->
+    <view class="bottom-actions">
+      <view class="action-btn" bindtap="onReSummarize">🔄 重新总结</view>
+      <view class="action-btn primary" bindtap="onSaveCard">🃏 保存为卡片</view>
+    </view>
+  </view>
+
+  <!-- AI 内容版权与免责提示（任务书模块3-版权规范） -->
+  <view class="ai-disclaimer">
+    <text>🤖 以上内容由 AI 生成，仅供参考，不构成专业意见。</text>
+  </view>
+
+  <view style="height: 60rpx;"></view>
+</view>

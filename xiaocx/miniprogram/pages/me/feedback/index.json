@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "帮助中心",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#F5F7FB",
+  "usingComponents": {
+    "navbar": "/components/navbar/index"
+  }
+}

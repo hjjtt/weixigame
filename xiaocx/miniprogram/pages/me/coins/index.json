@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "学习金币",
+  "usingComponents": {
+    "navbar": "/components/navbar/index",
+    "empty": "/components/empty/index"
+  }
+}

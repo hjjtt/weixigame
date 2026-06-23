@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "关于团队",
+  "usingComponents": {
+    "navbar": "/components/navbar/index"
+  }
+}

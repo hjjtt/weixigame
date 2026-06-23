@@ -1,0 +1,161 @@
+/**
+ * 通用样式 - common.wxss
+ * 跨页面共享的 UI 模式
+ */
+
+/* ===== 安全区 ===== */
+.safe-bottom { padding-bottom: constant(safe-area-inset-bottom); padding-bottom: env(safe-area-inset-bottom); }
+.safe-top    { padding-top: constant(safe-area-inset-top); padding-top: env(safe-area-inset-top); }
+
+/* ===== 页面容器 ===== */
+.page {
+  min-height: 100vh;
+  background: var(--color-bg-page);
+  box-sizing: border-box;
+}
+
+/* ===== 卡片 ===== */
+.card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-flat {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  border: 1rpx solid var(--color-border-light);
+}
+
+/* ===== 按钮 ===== */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-medium);
+  line-height: 1.5;
+  text-align: center;
+  transition: opacity .2s ease;
+}
+.btn::after { border: none; }
+.btn:active { opacity: .85; }
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn-primary-gradient {
+  background: var(--color-primary-gradient);
+  color: #fff;
+}
+
+.btn-ghost {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.btn-danger {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+}
+
+/* ===== 列表项 ===== */
+.list-item {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-md);
+  background: var(--color-bg-card);
+  border-bottom: 1rpx solid var(--color-border-light);
+}
+.list-item:last-child { border-bottom: none; }
+.list-item:active { background: var(--color-bg-page); }
+
+/* ===== 标签 ===== */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 14rpx;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-medium);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+.tag-success { background: var(--color-success-light); color: var(--color-success); }
+.tag-warning { background: var(--color-warning-light); color: var(--color-warning); }
+.tag-danger  { background: var(--color-danger-light);  color: var(--color-danger); }
+
+/* ===== 头像 ===== */
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  font-weight: var(--font-semibold);
+  overflow: hidden;
+}
+.avatar-lg { width: 128rpx; height: 128rpx; font-size: var(--font-size-2xl); }
+.avatar-sm { width: 56rpx; height: 56rpx; font-size: var(--font-size-sm); }
+
+/* ===== 输入框 ===== */
+.input {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-bg-page);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+  box-sizing: border-box;
+}
+.input::placeholder { color: var(--color-text-tertiary); }
+
+/* ===== 占位/空态 ===== */
+.placeholder {
+  color: var(--color-text-tertiary);
+  text-align: center;
+  padding: var(--spacing-xl) 0;
+}
+
+/* ===== 分割线 ===== */
+.divider {
+  height: 1rpx;
+  background: var(--color-border-light);
+  margin: var(--spacing-md) 0;
+}
+
+/* ===== Section 区块 ===== */
+.section {
+  margin: var(--spacing-md);
+  background: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+}
+.section-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary);
+}
+.section-more {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+}
+.section-more:active { color: var(--color-primary); }

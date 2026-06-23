@@ -1,0 +1,156 @@
+<navbar title="学习数据" show-back="{{true}}" />
+
+<view class="data-page">
+
+  <!-- 概览 -->
+  <view class="overview">
+    <view class="ov-item">
+      <text class="ov-num">{{summary.totalDays}}</text>
+      <text class="ov-label">累计天数</text>
+    </view>
+    <view class="ov-item">
+      <text class="ov-num">{{summary.streakDays}}</text>
+      <text class="ov-label">连续打卡</text>
+    </view>
+    <view class="ov-item">
+      <text class="ov-num">{{summary.totalMinutes}}</text>
+      <text class="ov-label">学习时长(分)</text>
+    </view>
+    <view class="ov-item">
+      <text class="ov-num">{{summary.aiUsed}}</text>
+      <text class="ov-label">AI 次数</text>
+    </view>
+  </view>
+
+  <!-- 学习日历 -->
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">学习日历</text>
+      <view class="month-nav">
+        <text class="month-btn" bindtap="onPrevMonth">‹</text>
+        <text class="month-label">{{monthLabel}}</text>
+        <text class="month-btn" bindtap="onNextMonth">›</text>
+      </view>
+    </view>
+    <view class="weekdays">
+      <text wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="cal-grid">
+      <view wx:for="{{calendar}}"
+            wx:key="day"
+            class="cal-cell {{item.hasStudy ? 'studied' : ''}} {{item.isToday ? 'today' : ''}}"
+            data-day="{{item.day}}"
+            data-hasstudy="{{item.hasStudy}}"
+            data-minutes="{{item.minutes}}"
+            bindtap="onTapDay">
+        <text wx:if="{{item.day}}">{{item.day}}</text>
+      </view>
+    </view>
+    <view class="legend">
+      <view class="lg-item"><view class="dot dot-empty"></view><text>未学习</text></view>
+      <view class="lg-item"><view class="dot dot-studied"></view><text>已学习</text></view>
+      <view class="lg-item"><view class="dot dot-today"></view><text>今天</text></view>
+    </view>
+  </view>
+
+  <!-- 学科错题柱状图 -->
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">学科错题分布</text>
+      <text class="card-extra">Top 5</text>
+    </view>
+    <view class="bar-list">
+      <view class="bar-item" wx:for="{{subjectErrors}}" wx:key="name">
+        <view class="bar-label">{{item.name}}</view>
+        <view class="bar-track">
+          <view class="bar-fill" style="width: {{item.percent}}%; background: {{item.color}};"></view>
+        </view>
+        <view class="bar-value">{{item.value}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 掌握度分布 -->
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">掌握度分布</text>
+      <text class="card-extra">共 132 张</text>
+    </view>
+    <view class="mastery-list">
+      <view class="m-item" wx:for="{{masteryDist}}" wx:key="label">
+        <view class="m-label" style="color: {{item.color}};">{{item.label}}</view>
+        <view class="m-bar">
+          <view class="m-fill" style="width: {{item.percent}}%; background: {{item.color}};"></view>
+        </view>
+        <view class="m-num">
+          <text class="m-count">{{item.count}}</text>
+          <text class="m-pct">{{item.percent}}%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- AI 使用 -->
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">AI 使用</text>
+      <text class="card-extra">本月</text>
+    </view>
+    <view class="ai-grid">
+      <view class="ai-item">
+        <text class="ai-num" style="color: #4A90E2;">{{aiStats.total}}</text>
+        <text class="ai-label">总次数</text>
+      </view>
+      <view class="ai-item">
+        <text class="ai-num" style="color: #52C41A;">{{aiStats.chat}}</text>
+        <text class="ai-label">对话</text>
+      </view>
+      <view class="ai-item">
+        <text class="ai-num" style="color: #FAAD14;">{{aiStats.ocr}}</text>
+        <text class="ai-label">拍题</text>
+      </view>
+      <view class="ai-item">
+        <text class="ai-num" style="color: #A55EEA;">{{aiStats.card}}</text>
+        <text class="ai-label">生卡</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 7 日趋势折线图 -->
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">7 日学习趋势</text>
+      <text class="card-extra">分钟/天</text>
+    </view>
+    <view class="chart-wrap">
+      <view class="y-axis">
+        <text>{{trend.maxValue}}</text>
+        <text>{{trend.maxValue/2 | 0}}</text>
+        <text>0</text>
+      </view>
+      <view class="chart-area">
+        <!-- 折线（CSS 实现） -->
+        <view class="line-chart">
+          <view class="grid-line"></view>
+          <view class="grid-line middle"></view>
+          <view class="grid-line bottom"></view>
+          <!-- 数据点 -->
+          <view wx:for="{{trend.points}}"
+                wx:key="x"
+                class="data-point"
+                style="left: {{item.x - 12}}rpx; bottom: {{item.y}}rpx;">
+            <view class="dot-circle"></view>
+            <text class="dot-value">{{trend.values[index]}}</text>
+          </view>
+          <!-- 折线（用 border 模拟） -->
+          <view class="polyline-bg"></view>
+        </view>
+        <view class="x-axis">
+          <text wx:for="{{trend.labels}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-tip">数据更新于 1 分钟前</view>
+</view>

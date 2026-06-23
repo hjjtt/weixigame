@@ -1,0 +1,48 @@
+<!-- pages/init/init.wxml -->
+<view style="padding:40rpx;">
+  <view style="font-size:40rpx;font-weight:bold;text-align:center;margin-bottom:40rpx;">数据库初始化</view>
+
+  <view wx:if="{{status === 'idle'}}">
+    <view style="color:#666;text-align:center;margin-bottom:40rpx;">点击下方按钮一键创建集合并导入种子数据</view>
+    <button type="primary" bindtap="initDB">开始初始化</button>
+  </view>
+
+  <view wx:if="{{status === 'loading'}}">
+    <view style="text-align:center;color:#3B82F6;margin-bottom:20rpx;">初始化中，请稍候...</view>
+    <view style="text-align:center;color:#999;font-size:24rpx;">大约需要 10-30 秒</view>
+  </view>
+
+  <view wx:if="{{status === 'done'}}">
+    <view style="color:#10B981;text-align:center;font-size:36rpx;margin-bottom:30rpx;">✅ 初始化完成</view>
+
+    <view style="background:#f5f5f5;border-radius:12rpx;padding:20rpx;margin-bottom:20rpx;">
+      <view style="font-weight:bold;margin-bottom:10rpx;">集合创建</view>
+      <view wx:for="{{result.collections}}" wx:key="name" style="font-size:26rpx;padding:4rpx 0;">
+        {{item.name}} - {{item.status === 'created' ? '✅ 新建' : '⬜ 已存在'}}
+      </view>
+    </view>
+
+    <view style="background:#f5f5f5;border-radius:12rpx;padding:20rpx;margin-bottom:20rpx;">
+      <view style="font-weight:bold;margin-bottom:10rpx;">导入数据</view>
+      <view style="font-size:26rpx;">学科字典：{{result.data.subjects}} 条</view>
+      <view style="font-size:26rpx;">系统配置：{{result.data.configs}} 条</view>
+      <view style="font-size:26rpx;">示例笔记：{{result.data.notes}} 条</view>
+      <view style="font-size:26rpx;">知识卡片：{{result.data.cards}} 条</view>
+    </view>
+
+    <view wx:if="{{result.errors.length > 0}}" style="background:#FEF3C7;border-radius:12rpx;padding:20rpx;margin-bottom:20rpx;">
+      <view style="font-weight:bold;color:#D97706;margin-bottom:10rpx;">提示</view>
+      <view wx:for="{{result.errors}}" wx:key="step" style="font-size:24rpx;color:#92400E;padding:4rpx 0;">
+        {{item.step}}: {{item.error}}
+      </view>
+    </view>
+
+    <button type="primary" bindtap="goHome">返回首页</button>
+  </view>
+
+  <view wx:if="{{status === 'error'}}">
+    <view style="color:#EF4444;text-align:center;font-size:32rpx;margin-bottom:20rpx;">❌ 初始化失败</view>
+    <view style="background:#FEE2E2;border-radius:12rpx;padding:20rpx;margin-bottom:20rpx;color:#991B1B;">{{errorMsg}}</view>
+    <button type="warn" bindtap="initDB">重试</button>
+  </view>
+</view>

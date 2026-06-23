@@ -1,0 +1,11 @@
+{
+  "name": "getUserProfile",
+  "version": "1.0.0",
+  "description": "获取/更新用户资料（昵称、头像、年级、学科偏好）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  },
+  "author": "Zhiji Team",
+  "license": "MIT"
+}

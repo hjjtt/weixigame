@@ -1,0 +1,11 @@
+{
+  "name": "addRecord",
+  "version": "1.0.0",
+  "description": "新增笔记记录（notes 集合）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  },
+  "author": "Zhiji Team",
+  "license": "MIT"
+}

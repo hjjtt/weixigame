@@ -1,0 +1,78 @@
+<!--pages/home/feedback/index.wxml-->
+<view class="feedback-page">
+  <navbar title="帮助与反馈" show-back="{{true}}" background="#ffffff" color="#1F2937" />
+
+  <!-- FAQ 折叠面板 -->
+  <view class="section">
+    <view class="section-title">常见问题 (FAQ)</view>
+    <view class="faq-list">
+      <view class="faq-item {{item.open ? 'faq-open' : ''}}"
+            wx:for="{{faqs}}" wx:key="id"
+            data-index="{{index}}" bindtap="onToggleFaq">
+        <view class="faq-question">
+          <text class="faq-q-icon">Q</text>
+          <text class="faq-q-text">{{item.q}}</text>
+          <text class="faq-arrow {{item.open ? 'faq-arrow-up' : ''}}">›</text>
+        </view>
+        <view class="faq-answer" wx:if="{{item.open}}">
+          <view class="faq-a-line"></view>
+          <text class="faq-a-text">{{item.a}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 反馈表单 -->
+  <view class="section">
+    <view class="section-title">提交反馈</view>
+
+    <!-- 提交成功状态 -->
+    <view class="success-wrap" wx:if="{{submitted}}">
+      <view class="success-icon">✅</view>
+      <view class="success-text">感谢你的反馈！</view>
+      <view class="success-sub">我们会认真阅读并改进，如果有需要会通过你留的联系方式与你沟通。</view>
+      <view class="btn-continue" bindtap="onContinue">继续反馈</view>
+    </view>
+
+    <!-- 表单 -->
+    <view wx:else>
+      <!-- 反馈类型 -->
+      <view class="form-group">
+        <view class="form-label">反馈类型</view>
+        <picker mode="selector" range="{{feedbackTypes}}" value="{{typeIndex}}"
+                bindchange="onTypeChange">
+          <view class="form-picker">
+            <text>{{feedbackTypes[typeIndex]}}</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 反馈内容 -->
+      <view class="form-group">
+        <view class="form-label">反馈内容 <text class="form-hint">(必填，至少10字)</text></view>
+        <textarea class="form-textarea"
+                  value="{{content}}"
+                  placeholder="请详细描述你的问题或建议..."
+                  maxlength="500"
+                  bindinput="onContentInput"></textarea>
+        <view class="textarea-count">{{content.length}}/500</view>
+      </view>
+
+      <!-- 联系方式 -->
+      <view class="form-group">
+        <view class="form-label">联系方式 <text class="form-hint">(选填)</text></view>
+        <input class="form-input"
+               value="{{contact}}"
+               placeholder="手机号或邮箱，方便我们联系你"
+               bindinput="onContactInput" />
+      </view>
+
+      <!-- 提交按钮 -->
+      <view class="btn-submit {{submitting ? 'btn-disabled' : ''}}"
+            bindtap="onSubmit">
+        {{submitting ? '提交中...' : '提交反馈'}}
+      </view>
+    </view>
+  </view>
+</view>

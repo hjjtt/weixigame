@@ -1,0 +1,96 @@
+<!--pages/home/index/index.wxml 首页 v2-->
+<privacy-modal id="privacyModal" bind:agree="onPrivacyAgree" bind:disagree="onPrivacyDisagree" />
+
+<view class="page home-page">
+  <!-- 加载状态 -->
+  <loading wx:if="{{loading}}" show="{{true}}" fullscreen="{{true}}" text="加载中..." />
+
+  <block wx:else>
+    <!-- 顶部 Header -->
+    <view class="home-header">
+      <view class="header-top">
+        <view class="greeting">
+          <view class="greeting-title">{{greeting}}，{{nickName}}</view>
+          <view class="greeting-sub">已连续学习 {{continuousDays}} 天，继续加油！</view>
+        </view>
+        <view class="notice-btn" bindtap="goNotice">
+          <svg-icon name="bell" size="md" color="white" />
+          <view wx:if="{{unreadNotice > 0}}" class="notice-dot">{{unreadNotice}}</view>
+        </view>
+      </view>
+
+      <!-- 搜索框 -->
+      <view class="search-bar" bindtap="goSearch">
+        <svg-icon name="search" size="md" />
+        <text class="search-placeholder">搜索笔记 / 题目 / 知识点</text>
+      </view>
+    </view>
+
+    <!-- 统计卡片 -->
+    <view class="stats-card">
+      <view class="stat-cell" wx:for="{{stats}}" wx:key="key" bindtap="onStatTap" data-key="{{item.key}}">
+        <view class="stat-value" style="color:{{item.color}};">{{item.value}}</view>
+        <view class="stat-label">{{item.label}}</view>
+      </view>
+    </view>
+
+    <!-- 快捷入口 -->
+    <view class="section quick-section">
+      <view class="section-header">
+        <text class="section-title">快捷功能</text>
+      </view>
+      <view class="quick-grid">
+        <view class="quick-item" wx:for="{{quickEntries}}" wx:key="key" data-url="{{item.url}}" data-name="{{item.name}}" bindtap="onQuickTap">
+          <view class="quick-icon" style="background:{{item.bg}};">
+            <svg-icon name="{{item.icon}}" size="lg" />
+          </view>
+          <text class="quick-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 今日推荐 -->
+    <view class="section recommend-section">
+      <view class="section-header">
+        <text class="section-title">今日推荐</text>
+        <view class="section-more" bindtap="onRecommendTap">
+          <text>更多</text>
+          <svg-icon name="arrow-right" size="sm" />
+        </view>
+      </view>
+      <scroll-view scroll-x class="recommend-scroll" enable-flex>
+        <view class="recommend-card" wx:for="{{recommends}}" wx:key="id" bindtap="onRecommendTap" data-id="{{item.id}}">
+          <view class="recommend-tag" style="background:{{item.color}};">{{item.subject}}</view>
+          <view class="recommend-title">{{item.title}}</view>
+          <view class="recommend-summary">{{item.summary}}</view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 学科入口 -->
+    <view class="section subject-section">
+      <view class="section-header">
+        <text class="section-title">学科</text>
+      </view>
+      <view class="subject-grid">
+        <view class="subject-item" wx:for="{{subjects}}" wx:key="key" data-key="{{item.key}}" data-name="{{item.name}}" bindtap="onSubjectTap">
+          <view class="subject-dot" style="background:{{item.color}};"></view>
+          <text class="subject-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 数据库初始化入口 -->
+    <view class="init-area">
+      <view class="init-btn {{initing ? 'initing' : ''}}" bindtap="onInitDB">
+        <svg-icon wx:if="{{!initing}}" name="settings" size="sm" />
+        <text class="init-text">{{initing ? '正在初始化...' : '初始化数据库'}}</text>
+      </view>
+      <view wx:if="{{initResult}}" class="init-result {{initResult.type}}">
+        {{initResult.text}}
+      </view>
+    </view>
+
+    <view class="safe-bottom" style="height:40rpx;"></view>
+  </block>
+</view>

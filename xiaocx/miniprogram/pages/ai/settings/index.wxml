@@ -1,0 +1,151 @@
+<navbar title="AI 设置" show-back="{{true}}" />
+
+<view class="settings-page">
+
+  <!-- 模型选择 -->
+  <view class="section-title">模型选择</view>
+  <view class="card" bindtap="onShowModelPicker">
+    <view class="item">
+      <view class="item-left">
+        <svg-icon class="item-icon" name="robot" size="md" />
+        <view class="item-info">
+          <text class="item-label">AI 模型</text>
+          <text class="item-desc">{{models[modelIndex].desc}}</text>
+        </view>
+      </view>
+      <view class="item-right">
+        <text class="item-value highlight">{{models[modelIndex].name}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 温度调节 -->
+  <view class="section-title">创造力（温度）</view>
+  <view class="card">
+    <view class="slider-wrap">
+      <view class="slider-header">
+        <text class="slider-label">低 · 保守</text>
+        <text class="slider-val">{{tempDisplay}}</text>
+        <text class="slider-label">高 · 发散</text>
+      </view>
+      <slider
+        class="temp-slider"
+        min="0"
+        max="100"
+        step="5"
+        value="{{temperature * 100}}"
+        activeColor="#2563EB"
+        backgroundColor="#E2E8F0"
+        block-size="22"
+        block-color="#2563EB"
+        bindchange="onTempChange"
+      />
+      <view class="slider-hint">
+        <text>温度越低回答越确定，越高越有创造性</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 系统 Prompt -->
+  <view class="section-title">系统预设</view>
+  <view class="card">
+    <view class="item" bindtap="onShowPromptPicker">
+      <view class="item-left">
+        <svg-icon class="item-icon" name="document" size="md" />
+        <view class="item-info">
+          <text class="item-label">预设角色</text>
+          <text class="item-desc">选择预设角色可快速获得针对性回答</text>
+        </view>
+      </view>
+      <view class="item-right">
+        <text class="item-value highlight">{{prompts[promptIndex].name}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="prompt-preview">
+      <text class="prompt-preview-label">当前 Prompt：</text>
+      <text class="prompt-preview-text">{{currentPromptDesc}}</text>
+    </view>
+  </view>
+
+  <!-- 自定义 Prompt -->
+  <view class="section-title">自定义 Prompt</view>
+  <view class="card">
+    <view class="item" bindtap="onToggleCustomEditor">
+      <view class="item-left">
+        <svg-icon class="item-icon" name="edit" size="md" />
+        <view class="item-info">
+          <text class="item-label">自定义 Prompt</text>
+          <text class="item-desc">{{showCustomEditor ? '收起' : '填写自定义系统 Prompt 覆盖预设'}}</text>
+        </view>
+      </view>
+      <view class="item-right">
+        <text class="arrow">{{showCustomEditor ? '⌃' : '›'}}</text>
+      </view>
+    </view>
+    <view wx:if="{{showCustomEditor}}" class="custom-editor">
+      <textarea
+        class="custom-textarea"
+        placeholder="输入自定义系统 Prompt，留空则使用上方预设"
+        value="{{customPrompt}}"
+        maxlength="{{maxPromptLen}}"
+        bindinput="onCustomPromptInput"
+      />
+      <view class="custom-count">{{customPrompt.length}} / {{maxPromptLen}}</view>
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="save-bar">
+    <view class="save-btn {{isSaved ? 'saved' : ''}}" bindtap="onSave">
+      <text>{{isSaved ? '已保存' : '保存设置'}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 模型选择弹层 -->
+<view class="picker-mask" wx:if="{{showModelPicker}}">
+  <view class="picker-wrap" catchtap="onMaskTap">
+    <view class="picker-title">选择 AI 模型</view>
+    <view class="picker-list">
+      <view
+        wx:for="{{models}}"
+        wx:key="key"
+        class="picker-item {{modelIndex === index ? 'active' : ''}}"
+        data-index="{{index}}"
+        bindtap="onPickModel"
+      >
+        <view class="picker-main">
+          <text class="picker-name">{{item.name}}</text>
+          <text class="picker-desc">{{item.desc}}</text>
+        </view>
+        <text wx:if="{{modelIndex === index}}" class="check">✓</text>
+      </view>
+    </view>
+    <view class="picker-close" bindtap="onCloseModelPicker">取消</view>
+  </view>
+</view>
+
+<!-- Prompt 预设选择弹层 -->
+<view class="picker-mask" wx:if="{{showPromptPicker}}">
+  <view class="picker-wrap" catchtap="onMaskTap">
+    <view class="picker-title">系统预设角色</view>
+    <view class="picker-list">
+      <view
+        wx:for="{{prompts}}"
+        wx:key="key"
+        class="picker-item {{promptIndex === index ? 'active' : ''}}"
+        data-index="{{index}}"
+        bindtap="onPickPrompt"
+      >
+        <view class="picker-main">
+          <text class="picker-name">{{item.name}}</text>
+          <text class="picker-desc">{{item.prompt}}</text>
+        </view>
+        <text wx:if="{{promptIndex === index}}" class="check">✓</text>
+      </view>
+    </view>
+    <view class="picker-close" bindtap="onClosePromptPicker">取消</view>
+  </view>
+</view>

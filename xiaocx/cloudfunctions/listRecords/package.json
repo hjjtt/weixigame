@@ -1,0 +1,11 @@
+{
+  "name": "listRecords",
+  "version": "1.0.0",
+  "description": "笔记/总结/卡片/错题列表查询（游标分页）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  },
+  "author": "Zhiji Team",
+  "license": "MIT"
+}

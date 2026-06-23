@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "错题详情",
+  "usingComponents": {
+    "navbar": "/components/navbar/index",
+    "loading": "/components/loading/index",
+    "share-card": "/components/share-card/index"
+  }
+}

@@ -1,0 +1,421 @@
+/* pages/ai/card-workshop/index.wxss */
+.page {
+  min-height: 100vh;
+  background: #F5F7FB;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ===== 底部进度条 ===== */
+.progress-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  background: #fff;
+  padding: 20rpx 48rpx calc(20rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid #E5E7EB;
+  z-index: 50;
+}
+.progress-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+.progress-line {
+  position: absolute;
+  left: 32rpx; right: 32rpx;
+  top: 24rpx;
+  height: 4rpx;
+  background: #E5E7EB;
+  z-index: 0;
+}
+.progress-fill {
+  height: 100%;
+  background: #4A90E2;
+  border-radius: 2rpx;
+  transition: width .3s ease;
+}
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+.step-dot {
+  width: 48rpx;
+  height: 48rpx;
+  background: #E5E7EB;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #9CA3AF;
+  transition: all .3s ease;
+}
+.step-active .step-dot {
+  background: #4A90E2;
+  color: #fff;
+}
+.step-label {
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: #9CA3AF;
+}
+.step-active .step-label {
+  color: #4A90E2;
+  font-weight: 500;
+}
+
+/* ===== 步骤内容 ===== */
+.step-content {
+  padding: 32rpx 24rpx;
+}
+.step-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1F2937;
+  margin-bottom: 8rpx;
+}
+.step-desc {
+  font-size: 26rpx;
+  color: #9CA3AF;
+  margin-bottom: 32rpx;
+}
+
+/* ===== 步骤1：模板 ===== */
+.template-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+.template-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  background: #fff;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  border: 3rpx solid transparent;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, .04);
+  transition: border-color .2s;
+}
+.template-selected {
+  border-color: #4A90E2;
+  background: #F0F7FF;
+}
+.tpl-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  flex-shrink: 0;
+}
+.tpl-info { flex: 1; }
+.tpl-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+.tpl-desc {
+  margin-top: 4rpx;
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+.tpl-check {
+  width: 44rpx; height: 44rpx;
+  background: #4A90E2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+/* ===== 步骤2：主题输入 ===== */
+.topic-input-wrap {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, .04);
+}
+.topic-input {
+  width: 100%;
+  height: 80rpx;
+  font-size: 30rpx;
+  color: #1F2937;
+}
+.topic-count {
+  text-align: right;
+  font-size: 22rpx;
+  color: #9CA3AF;
+  margin-top: 8rpx;
+}
+
+/* ===== 步骤3：预览卡片 ===== */
+.gen-wrap {
+  padding: 80rpx 0;
+}
+.preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+.preview-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, .04);
+}
+.pc-tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 9999rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+.pc-flash { background: #DBEAFE; color: #1D4ED8; }
+.pc-qa { background: #D1FAE5; color: #065F46; }
+.pc-mind { background: #EDE9FE; color: #5B21B6; }
+.pc-front, .pc-back {
+  padding: 16rpx;
+  border-radius: 12rpx;
+  margin-bottom: 12rpx;
+}
+.pc-front { background: #F9FAFB; }
+.pc-back { background: #F0FDF4; }
+.pc-label {
+  font-size: 22rpx;
+  color: #9CA3AF;
+  margin-bottom: 8rpx;
+}
+.pc-text {
+  font-size: 26rpx;
+  color: #374151;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* 思维导图预览 */
+.pc-root {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1F2937;
+  text-align: center;
+  padding: 16rpx;
+  background: #EDE9FE;
+  border-radius: 12rpx;
+  margin-bottom: 16rpx;
+}
+.pc-mind-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.pc-mind-node {
+  padding: 12rpx 16rpx;
+  background: #F9FAFB;
+  border-radius: 12rpx;
+  border-left: 6rpx solid #A55EEA;
+}
+.node-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #5B21B6;
+  margin-bottom: 8rpx;
+}
+.node-children {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+.node-child {
+  padding: 4rpx 16rpx;
+  background: #EDE9FE;
+  border-radius: 9999rpx;
+  font-size: 22rpx;
+  color: #6B7280;
+}
+
+/* ===== 步骤4：编辑列表 ===== */
+.edit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.edit-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, .04);
+}
+.edit-card:active { background: #F9FAFB; }
+.edit-card-saved { opacity: .6; }
+.edit-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+.edit-card-idx {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #374151;
+}
+.edit-card-type {
+  font-size: 22rpx;
+  color: #4A90E2;
+  padding: 2rpx 12rpx;
+  background: #EEF2FF;
+  border-radius: 9999rpx;
+}
+.edit-card-body {
+  padding: 8rpx 0;
+}
+.edit-preview-text {
+  font-size: 26rpx;
+  color: #6B7280;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* ===== 编辑弹层 ===== */
+.edit-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, .5);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.edit-modal {
+  width: 90%;
+  max-height: 80vh;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  overflow-y: auto;
+}
+.edit-modal-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1F2937;
+  margin-bottom: 24rpx;
+  text-align: center;
+}
+.edit-field {
+  margin-bottom: 20rpx;
+}
+.edit-label {
+  font-size: 24rpx;
+  color: #6B7280;
+  margin-bottom: 8rpx;
+  display: block;
+}
+.edit-textarea {
+  width: 100%;
+  min-height: 160rpx;
+  padding: 16rpx;
+  background: #F9FAFB;
+  border: 2rpx solid #E5E7EB;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #374151;
+  box-sizing: border-box;
+}
+.edit-modal-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+.edit-btn {
+  flex: 1;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  background: #F3F4F6;
+  color: #4B5563;
+}
+.edit-btn.primary {
+  background: #4A90E2;
+  color: #fff;
+}
+
+/* ===== 导航按钮 ===== */
+.step-action {
+  margin-top: 48rpx;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #4A90E2, #6C5CE7);
+  border-radius: 20rpx;
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 600;
+  box-shadow: 0 6rpx 24rpx rgba(74, 144, 226, .3);
+}
+.step-nav {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 32rpx;
+}
+.nav-btn {
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+}
+.nav-btn.back {
+  flex: 0 0 auto;
+  padding: 0 40rpx;
+  background: #F3F4F6;
+  color: #4B5563;
+}
+.nav-btn.next {
+  flex: 1;
+  background: linear-gradient(135deg, #4A90E2, #6C5CE7);
+  color: #fff;
+  font-weight: 600;
+}
+.btn-disabled { opacity: .5; }
+.save-btn {
+  background: linear-gradient(135deg, #26AD66, #2BCBBA) !important;
+}
+
+/* ===== 保存成功 ===== */
+.saved-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0;
+}
+.saved-icon {
+  font-size: 100rpx;
+}
+.saved-text {
+  margin-top: 24rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #166534;
+}
+.saved-hint {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #9CA3AF;
+}

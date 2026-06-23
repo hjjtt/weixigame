@@ -1,0 +1,70 @@
+<!--pages/me/team/index.wxml — 团队页-->
+<navbar title="关于团队" />
+
+<view class="page">
+  <!-- 团队头部 -->
+  <view class="team-header">
+    <image class="team-logo" src="/images/logo.png" mode="aspectFit" />
+    <text class="team-name">{{teamName}}</text>
+    <text class="team-slogan">{{teamSlogan}}</text>
+  </view>
+
+  <!-- 成员卡片 -->
+  <view class="section">
+    <text class="section-title">核心成员</text>
+    <view class="member-list">
+      <view class="member-card" wx:for="{{members}}" wx:key="id">
+        <view class="avatar-wrap">
+          <image wx:if="{{item.avatar}}" class="avatar-img" src="{{item.avatar}}" mode="aspectFill" />
+          <view wx:else class="avatar-placeholder">
+            <text class="avatar-text">{{item.name[0]}}</text>
+          </view>
+        </view>
+        <view class="member-info">
+          <text class="member-name">{{item.name}}</text>
+          <text class="member-role">{{item.role}}</text>
+          <text class="member-intro">{{item.intro}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 愿景 -->
+  <view class="section">
+    <text class="section-title">我们的愿景</text>
+    <view class="vision-card">
+      <text class="vision-text">{{vision}}</text>
+    </view>
+  </view>
+
+  <!-- 联系方式 -->
+  <view class="section">
+    <text class="section-title">联系我们</text>
+    <view class="contact-card">
+      <view class="contact-item" data-value="{{contact.email}}" bindtap="onCopyContact">
+        <text class="contact-icon">📧</text>
+        <view class="contact-info">
+          <text class="contact-label">邮箱</text>
+          <text class="contact-value">{{contact.email}}</text>
+        </view>
+        <text class="contact-copy">复制</text>
+      </view>
+      <view class="contact-item" data-value="{{contact.wechat}}" bindtap="onCopyContact">
+        <text class="contact-icon">💬</text>
+        <view class="contact-info">
+          <text class="contact-label">微信公众号</text>
+          <text class="contact-value">{{contact.wechat}}</text>
+        </view>
+        <text class="contact-copy">复制</text>
+      </view>
+      <view class="contact-item" data-value="{{contact.website}}" bindtap="onCopyContact">
+        <text class="contact-icon">🌐</text>
+        <view class="contact-info">
+          <text class="contact-label">官网</text>
+          <text class="contact-value">{{contact.website}}</text>
+        </view>
+        <text class="contact-copy">复制</text>
+      </view>
+    </view>
+  </view>
+</view>

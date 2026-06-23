@@ -1,0 +1,64 @@
+<!--pages/ai/index/index.wxml AI 助手 v2-->
+<view class="page ai-page">
+  <loading wx:if="{{loading}}" show="{{true}}" fullscreen="{{true}}" text="加载中..." />
+
+  <block wx:else>
+    <!-- AI 欢迎卡片 -->
+    <view class="ai-welcome">
+      <view class="ai-avatar">
+        <svg-icon name="robot" size="xl" />
+      </view>
+      <view class="ai-greeting">{{greeting}}</view>
+      <view class="ai-sub">拍照解题 · 总结笔记 · 生成知识卡片</view>
+    </view>
+
+    <!-- 快捷功能 -->
+    <view class="section shortcut-section">
+      <view class="section-header">
+        <text class="section-title">AI 工具</text>
+      </view>
+      <view class="shortcut-grid">
+        <view class="shortcut-item" wx:for="{{shortcuts}}" wx:key="label" data-url="{{item.url}}" bindtap="goShortcut">
+          <view class="shortcut-icon" style="background:{{item.bg}};">
+            <svg-icon name="{{item.icon}}" size="lg" />
+          </view>
+          <text class="shortcut-label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 最近对话 -->
+    <view class="section chat-section">
+      <view class="section-header">
+        <text class="section-title">最近对话</text>
+        <view class="section-more" bindtap="goHistory">
+          <text>查看全部</text>
+          <svg-icon name="arrow-right" size="sm" />
+        </view>
+      </view>
+      <view class="chat-list">
+        <view class="chat-item" wx:for="{{recentChats}}" wx:key="id" data-id="{{item.id}}" bindtap="goChatDetail">
+          <view class="chat-icon">
+            <svg-icon name="robot" size="md" />
+          </view>
+          <view class="chat-info">
+            <text class="chat-title">{{item.title}}</text>
+            <text class="chat-preview">{{item.preview}}</text>
+          </view>
+          <text class="chat-time">{{item.time}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部输入栏 -->
+    <view class="input-bar safe-bottom" bindtap="goChat">
+      <view class="input-box">
+        <svg-icon name="robot-red" size="sm" />
+        <text class="input-placeholder">输入你的问题...</text>
+      </view>
+      <view class="send-btn">
+        <svg-icon name="arrow-right" size="sm" color="white" />
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,73 @@
+<navbar title="对话历史" show-back="{{true}}" />
+
+<view class="history-page">
+
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <view class="search-inner">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        type="text"
+        placeholder="搜索对话标题或内容"
+        value="{{keyword}}"
+        confirm-type="search"
+        bindinput="onSearchInput"
+      />
+      <text wx:if="{{keyword}}" class="search-clear" bindtap="onClearSearch">✕</text>
+    </view>
+  </view>
+
+  <!-- 列表 -->
+  <view class="list" wx:if="{{groups.length > 0}}">
+    <block wx:for="{{groups}}" wx:key="date" wx:for-item="group">
+      <view class="date-row">
+        <view class="date-line"></view>
+        <text class="date-text">{{group.date}}</text>
+        <view class="date-line"></view>
+      </view>
+      <view class="card">
+        <view
+          wx:for="{{group.items}}"
+          wx:key="id"
+          wx:for-item="item"
+          class="item"
+          data-id="{{item.id}}"
+          data-title="{{item.title}}"
+          bindtap="onTapItem"
+          bindlongpress="onLongPressItem"
+        >
+          <view class="dot"></view>
+          <view class="item-body">
+            <view class="item-title">{{item.title}}</view>
+            <view class="item-summary">{{item.lastMessage}}</view>
+            <view class="item-time">{{item.timeText}}</view>
+          </view>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 空状态 -->
+  <empty wx:else text="暂无对话记录" />
+
+  <!-- 底部新建按钮 -->
+  <view class="bottom-bar safe-bottom">
+    <view class="new-chat-btn" bindtap="onNewChat">
+      <text class="new-icon">+</text>
+      <text class="new-text">新建对话</text>
+    </view>
+  </view>
+</view>
+
+<!-- 删除确认 -->
+<confirm-dialog
+  visible="{{showDeleteDialog}}"
+  title="删除对话"
+  content="确定删除「{{deleteTitle}}」吗？删除后无法恢复。"
+  confirm-text="删除"
+  cancel-text="取消"
+  bind:cancel="onCancelDelete"
+  bind:confirm="onConfirmDelete"
+/>

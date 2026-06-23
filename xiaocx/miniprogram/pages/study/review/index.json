@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "复习模式",
+  "usingComponents": {
+    "navbar": "/components/navbar/index",
+    "loading": "/components/loading/index"
+  }
+}

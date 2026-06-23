@@ -1,0 +1,75 @@
+<navbar title="登录" show-back="{{true}}" background="#ffffff" />
+
+<view class="login-page">
+
+  <!-- Logo + 项目名 -->
+  <view class="brand">
+    <view class="brand-logo">知</view>
+    <view class="brand-name">知记 Zhiji</view>
+    <view class="brand-slogan">让 AI 帮你整理每一份知识</view>
+  </view>
+
+  <!-- 插图 -->
+  <view class="hero-illu">
+    <view class="illu-item">
+      <svg-icon name="note" size="xl" />
+      <text>笔记</text>
+    </view>
+    <view class="illu-item">
+      <svg-icon name="camera" size="xl" />
+      <text>拍题</text>
+    </view>
+    <view class="illu-item">
+      <svg-icon name="robot" size="xl" />
+      <text>AI</text>
+    </view>
+    <view class="illu-item">
+      <svg-icon name="card" size="xl" />
+      <text>卡片</text>
+    </view>
+  </view>
+
+  <!-- 微信一键登录 -->
+  <view class="btn-wrap">
+    <view class="wechat-btn {{loading ? 'btn-disabled' : ''}}" bindtap="onWechatLogin">
+      <svg-icon name="wechat" size="md" />
+      <text>{{loading ? '登录中...' : '微信一键登录'}}</text>
+    </view>
+  </view>
+
+  <!-- 隐私协议 -->
+  <view class="agreement">
+    <view class="checkbox {{agreed ? 'checked' : ''}}" bindtap="onToggleAgree">
+      <svg-icon wx:if="{{agreed}}" name="check" size="xs" />
+    </view>
+    <view class="agreement-text">
+      <text>我已阅读并同意</text>
+      <text class="link" bindtap="onViewUserAgreement">《用户协议》</text>
+      <text>和</text>
+      <text class="link" bindtap="onViewPrivacy">《隐私政策》</text>
+    </view>
+  </view>
+
+  <!-- 其他登录方式 -->
+  <view class="other-login">
+    <text class="divider">其他登录方式</text>
+    <view class="other-icons">
+      <view class="other-icon">
+        <svg-icon name="me" size="lg" />
+        <text>手机号</text>
+      </view>
+      <view class="other-icon">
+        <svg-icon name="message" size="lg" />
+        <text>验证码</text>
+      </view>
+      <view class="other-icon">
+        <svg-icon name="search" size="lg" />
+        <text>游客</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer">
+    登录即代表同意知记 Zhiji 服务协议
+  </view>
+</view>

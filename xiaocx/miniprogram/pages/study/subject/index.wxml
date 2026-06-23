@@ -1,0 +1,31 @@
+<view class="page">
+  <navbar title="学科切换" show-back="{{true}}" background="#ffffff" color="#1F2937"></navbar>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="state-wrap">
+    <loading show="{{true}}" type="spinner" text="加载中..."></loading>
+  </view>
+
+  <!-- 学科网格 -->
+  <view wx:else class="grid">
+    <view wx:for="{{subjects}}" wx:key="id"
+          class="item {{activeId === item.id ? 'item-active' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onSubjectTap"
+          bindlongpress="onSubjectLongPress">
+      <view class="item-icon" style="background: {{item.color}}; {{activeId === item.id ? 'box-shadow: 0 8rpx 24rpx ' + item.color + '44;' : ''}}">
+        <text>{{item.icon}}</text>
+      </view>
+      <view class="item-name">{{item.name}}</view>
+      <view class="item-errors" wx:if="{{item.errors > 0}}">
+        <text class="errors-num">{{item.errors}}</text>
+        <text class="errors-label">道错题</text>
+      </view>
+      <view class="item-errors ok" wx:else>
+        <text class="errors-label">暂无错题</text>
+      </view>
+      <view wx:if="{{activeId === item.id}}" class="active-dot"
+            style="background: {{item.color}};"></view>
+    </view>
+  </view>
+</view>

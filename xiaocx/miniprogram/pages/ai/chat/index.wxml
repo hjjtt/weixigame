@@ -1,0 +1,102 @@
+<view class="page">
+  <!-- 消息列表 -->
+  <scroll-view
+    class="msg-scroll"
+    scroll-y
+    scroll-into-view="{{scrollIntoView}}"
+    enhanced
+    show-scrollbar="{{false}}"
+  >
+    <view class="msg-list">
+      <view
+        wx:for="{{messages}}"
+        wx:key="id"
+        wx:for-index="idx"
+        id="msg-{{idx}}"
+        class="msg-row {{item.role === 'user' ? 'msg-row-user' : 'msg-row-ai'}}"
+      >
+        <!-- AI 头像 -->
+        <view wx:if="{{item.role === 'ai'}}" class="avatar avatar-ai">
+          <svg-icon name="robot" size="md" />
+        </view>
+
+        <view class="msg-body">
+          <view wx:if="{{item.type === 'loading'}}" class="bubble bubble-ai bubble-loading">
+            <view class="dot"></view>
+            <view class="dot"></view>
+            <view class="dot"></view>
+          </view>
+          <view
+            wx:else
+            class="bubble {{item.role === 'user' ? 'bubble-user' : 'bubble-ai'}}"
+            data-content="{{item.content}}"
+            catchlongpress="onCopyMsg"
+          >
+            <!-- AI 消息：优先渲染 markdown HTML，无则纯文本（确保内容总能显示） -->
+            <block wx:if="{{item.role === 'ai'}}">
+              <view wx:if="{{item._html}}" class="md">
+                <rich-text nodes="{{item._html}}"></rich-text>
+              </view>
+              <text wx:else class="ai-text" user-select="true">{{item.content}}</text>
+            </block>
+            <!-- 用户消息：纯文本 -->
+            <block wx:else>
+              <text class="user-text" user-select="true">{{item.content}}</text>
+            </block>
+          </view>
+          <view class="msg-time">{{item.timeText}}</view>
+        </view>
+
+        <!-- 用户头像 -->
+        <view wx:if="{{item.role === 'user'}}" class="avatar avatar-user">我</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 快捷能力 -->
+  <view class="quick-bar">
+    <scroll-view scroll-x class="quick-scroll" enhanced show-scrollbar="{{false}}">
+      <view
+        wx:for="{{quickActions}}"
+        wx:key="key"
+        class="quick-chip"
+        data-key="{{item.key}}"
+        data-name="{{item.name}}"
+        bindtap="onQuickAction"
+      >
+        <svg-icon class="quick-chip-icon" name="{{item.icon}}" size="sm" />
+        <text class="quick-chip-text">{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 底部输入区 -->
+  <view class="input-bar safe-bottom">
+    <view class="input-inner">
+      <textarea
+        class="input-textarea"
+        placeholder="说点什么…"
+        value="{{inputValue}}"
+        auto-height
+        cursor-spacing="20"
+        maxlength="2000"
+        bindinput="onInput"
+        bindfocus="onFocus"
+        bindblur="onBlur"
+        bindconfirm="onSend"
+      ></textarea>
+      <view
+        class="send-btn {{inputValue && !sending ? 'send-active' : ''}}"
+        bindtap="onSend"
+      >
+        <text>{{sending ? '发送中' : '发送'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- AI 内容版权与免责提示（任务书模块3-版权规范） -->
+  <view class="ai-disclaimer">
+    <svg-icon name="robot" size="sm" />
+    <text>以上内容由 AI 生成，仅供参考，不构成专业意见。</text>
+  </view>
+</view>

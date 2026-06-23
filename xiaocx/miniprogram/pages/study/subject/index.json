@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "学科切换",
+  "navigationBarBackgroundColor": "#ffffff",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#f5f6f8",
+  "usingComponents": {
+    "navbar": "/components/navbar/index",
+    "loading": "/components/loading/index"
+  }
+}

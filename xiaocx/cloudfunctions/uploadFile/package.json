@@ -1,0 +1,11 @@
+{
+  "name": "uploadFile",
+  "version": "1.0.0",
+  "description": "封装文件上传到云存储（base64/fileContent）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  },
+  "author": "Zhiji Team",
+  "license": "MIT"
+}

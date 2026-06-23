@@ -1,0 +1,69 @@
+<!--pages/share/group-rank/index.wxml — 群排行榜-->
+<navbar title="群排行" />
+
+<view class="page">
+  <!-- 群信息头部 -->
+  <view class="group-header">
+    <text class="group-name">📊 {{groupName}}</text>
+    <text class="group-sub">共 {{rankList.length}} 人参与学习打卡</text>
+  </view>
+
+  <!-- 维度切换 -->
+  <view class="tab-bar">
+    <view
+      class="tab-item {{rankType === item.key ? 'tab-active' : ''}}"
+      wx:for="{{rankTypes}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onSwitchRankType"
+    >
+      <text>{{item.label}}</text>
+    </view>
+  </view>
+
+  <!-- 排行榜列表 -->
+  <view class="rank-list">
+    <view
+      class="rank-item {{item.isMe ? 'rank-me' : ''}}"
+      wx:for="{{rankList}}"
+      wx:key="id"
+    >
+      <!-- 排名 -->
+      <view class="rank-num">
+        <text wx:if="{{item.isTop}}" class="rank-icon">{{item.rankIcon}}</text>
+        <text wx:else class="rank-num-text">{{item.rank}}</text>
+      </view>
+      <!-- 头像 -->
+      <view class="rank-avatar-wrap">
+        <image wx:if="{{item.avatar}}" class="rank-avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <view wx:else class="rank-avatar-placeholder">
+          <text class="rank-avatar-text">{{item.avatarChar}}</text>
+        </view>
+      </view>
+      <!-- 信息 -->
+      <view class="rank-info">
+        <view class="rank-name-row">
+          <text class="rank-name">{{item.nickname}}</text>
+          <text wx:if="{{item.isMe}}" class="rank-me-tag">我</text>
+        </view>
+        <text class="rank-motto">{{item.motto}}</text>
+      </view>
+      <!-- 数据 -->
+      <view class="rank-data">
+        <text class="rank-data-value">{{item.mainValue}}</text>
+        <text class="rank-data-label">{{rankType === 'days' ? '天' : '张'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的排名底部栏 -->
+  <view class="my-rank-bar" wx:if="{{myRank}}">
+    <view class="my-rank-inner">
+      <text class="my-rank-label">我的排名</text>
+      <view class="my-rank-info">
+        <text class="my-rank-position">第 {{myRank.rank}} 名</text>
+        <text class="my-rank-detail">{{myRank.mainValue}} {{rankType === 'days' ? '天' : '张卡片'}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "群排行",
+  "usingComponents": {
+    "navbar": "/components/navbar/index"
+  }
+}

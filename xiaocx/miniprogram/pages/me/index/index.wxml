@@ -1,0 +1,60 @@
+<!--pages/me/index/index.wxml 个人中心-->
+<view class="page me-page">
+  <loading wx:if="{{loading}}" show="{{true}}" fullscreen="{{true}}" text="加载中..." />
+
+  <block wx:else>
+    <!-- 用户信息卡片 -->
+    <view class="user-card">
+      <image wx:if="{{userInfo.avatarUrl}}" class="avatar-img" src="{{userInfo.avatarUrl}}" bindtap="goProfile" mode="aspectFill" />
+      <view wx:else class="avatar-lg" bindtap="goProfile">{{userInfo.nickname[0]}}</view>
+      <view class="user-meta" bindtap="goProfile">
+        <text class="nickname">{{userInfo.nickname}}</text>
+        <view class="vip-badge" wx:if="{{userInfo.memberLevel > 0}}">
+          <text class="vip-text">VIP{{userInfo.memberLevel}}</text>
+        </view>
+      </view>
+      <view class="edit-profile" bindtap="goProfile">
+        <text class="arrow-text">›</text>
+      </view>
+    </view>
+
+    <!-- 数据统计 -->
+    <view class="stats-grid">
+      <view class="stat-box">
+        <text class="stat-num">{{stats.days}}</text>
+        <text class="stat-label">学习天数</text>
+      </view>
+      <view class="stat-box">
+        <text class="stat-num">{{stats.streak}}</text>
+        <text class="stat-label">连续打卡</text>
+      </view>
+      <view class="stat-box">
+        <text class="stat-num">{{stats.wrongs}}</text>
+        <text class="stat-label">笔记</text>
+      </view>
+      <view class="stat-box">
+        <text class="stat-num">{{stats.cards}}</text>
+        <text class="stat-label">卡片</text>
+      </view>
+    </view>
+
+    <!-- 功能菜单 -->
+    <view class="menu-card">
+      <view class="menu-item" wx:for="{{menuList}}" wx:key="label" data-url="{{item.url}}" bindtap="goPage">
+        <view class="menu-icon-wrap">
+          <text class="menu-icon">{{item.icon === 'me' ? '👤' : item.icon === 'chart' ? '📊' : item.icon === 'crown' ? '👑' : item.icon === 'settings' ? '⚙️' : item.icon === 'question' ? '❓' : '💬'}}</text>
+        </view>
+        <text class="menu-label">{{item.label}}</text>
+        <text class="arrow-text">›</text>
+      </view>
+    </view>
+
+    <!-- 退出登录 -->
+    <view class="logout-card" bindtap="logout">
+      <text class="logout-icon">🚪</text>
+      <text class="logout-text">退出登录</text>
+    </view>
+
+    <view class="safe-bottom" style="height:40rpx;"></view>
+  </block>
+</view>

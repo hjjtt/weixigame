@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "管理后台",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "navbar": "/components/navbar/index",
+    "empty": "/components/empty/index"
+  }
+}

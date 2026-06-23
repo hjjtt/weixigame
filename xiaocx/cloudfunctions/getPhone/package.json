@@ -1,0 +1,11 @@
+{
+  "name": "getPhone",
+  "version": "1.0.0",
+  "description": "手机号授权获取（cloudID / code 双方式），脱敏入库",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  },
+  "author": "Zhiji Team",
+  "license": "MIT"
+}

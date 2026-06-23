@@ -1,0 +1,24 @@
+<view class="webview-page">
+
+  <!-- 加载中占位 -->
+  <view class="loading-placeholder" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 加载失败占位 -->
+  <view class="error-placeholder" wx:if="{{loadError}}">
+    <text class="error-icon">🌐</text>
+    <text class="error-title">页面加载失败</text>
+    <text class="error-desc">请检查网络连接或稍后再试</text>
+  </view>
+
+  <!-- WebView 组件 -->
+  <web-view
+    wx:if="{{url && !loadError}}"
+    src="{{url}}"
+    bindload="onWebviewLoad"
+    binderror="onWebviewError"
+  ></web-view>
+
+</view>

@@ -1,0 +1,11 @@
+<view class="empty">
+  <image wx:if="{{image}}" class="empty-img" src="{{image}}" mode="aspectFit" />
+  <view wx:else class="empty-icon">
+    <svg-icon name="question" size="lg" />
+  </view>
+  <view class="empty-text">{{text}}</view>
+  <view wx:if="{{buttonText}}" class="empty-action" bindtap="onTap">
+    <text>{{buttonText}}</text>
+  </view>
+  <slot></slot>
+</view>

@@ -1,0 +1,94 @@
+<!--pages/admin/index/index.wxml — 管理后台-->
+<navbar title="管理后台" />
+
+<!-- 无权限提示 -->
+<view class="no-perm" wx:if="{{!hasPermission}}">
+  <text class="no-perm-icon">🔒</text>
+  <text class="no-perm-title">暂无访问权限</text>
+  <text class="no-perm-desc">此页面仅管理员可访问，请联系管理员开通权限</text>
+  <view class="no-perm-btn" bindtap="onSwitchAdmin">
+    <text>切换为管理员（演示）</text>
+  </view>
+</view>
+
+<!-- 管理后台内容 -->
+<view class="page" wx:if="{{hasPermission}}">
+  <!-- 时间范围切换 -->
+  <view class="range-bar">
+    <view
+      class="range-item {{range === item.key ? 'active' : ''}}"
+      wx:for="{{rangeOptions}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onRangeChange"
+    >{{item.name}}</view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-grid">
+    <view class="stat-card" wx:for="{{stats}}" wx:key="key" style="border-top: 6rpx solid {{item.color}};">
+      <view class="stat-header">
+        <text class="stat-icon">{{item.icon}}</text>
+        <text class="stat-trend" wx:if="{{item.trend}}">{{item.trend}}</text>
+      </view>
+      <text class="stat-value">{{loading ? '...' : item.value}}</text>
+      <text class="stat-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <!-- AI 用量明细 -->
+  <view class="section" wx:if="{{aiUsage}}">
+    <text class="section-title">AI 用量明细</text>
+    <view class="ai-usage-card">
+      <view class="ai-row"><text>💬 对话问答</text><text>{{aiUsage.chat}}</text></view>
+      <view class="ai-row"><text>👁 图像识别</text><text>{{aiUsage.image_understand}}</text></view>
+      <view class="ai-row"><text>🎨 文生图</text><text>{{aiUsage.text_to_image}}</text></view>
+      <view class="ai-row"><text>🛡 内容审核</text><text>{{aiUsage.content_check}}</text></view>
+      <view class="ai-row total"><text>合计</text><text>{{aiUsage.total}}</text></view>
+    </view>
+  </view>
+
+  <!-- 增长趋势 -->
+  <view class="section" wx:if="{{growth.length}}">
+    <text class="section-title">增长趋势（新增用户 / AI 调用）</text>
+    <view class="growth-card">
+      <view class="growth-row" wx:for="{{growth}}" wx:key="date">
+        <text class="growth-date">{{item.date}}</text>
+        <view class="growth-bar-wrap">
+          <view class="growth-bar users" style="width: {{item.newUsers * 10 + 4}}rpx;"></view>
+          <view class="growth-bar ai" style="width: {{item.aiCalls * 2 + 4}}rpx;"></view>
+        </view>
+        <text class="growth-num">{{item.newUsers}}/{{item.aiCalls}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门学科 -->
+  <view class="section" wx:if="{{topSubjects.length}}">
+    <text class="section-title">热门学科（卡片数）</text>
+    <view class="subject-card">
+      <view class="subject-row" wx:for="{{topSubjects}}" wx:key="code">
+        <text class="subject-rank">{{idx + 1}}</text>
+        <text class="subject-name">{{item.name}}</text>
+        <text class="subject-count">{{item.count}} 张</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="section">
+    <text class="section-title">功能管理</text>
+    <view class="feature-grid">
+      <view class="feature-item" wx:for="{{features}}" wx:key="id" data-id="{{item.id}}" bindtap="onFeatureTap">
+        <text class="feature-icon">{{item.icon}}</text>
+        <text class="feature-title">{{item.title}}</text>
+        <text class="feature-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 导出报表按钮 -->
+  <view class="export-btn" bindtap="onExportReport">
+    <text>📥 导出运营报表（CSV）</text>
+  </view>
+</view>

@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "总结笔记",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#F5F7FB",
+  "usingComponents": {
+    "navbar": "/components/navbar/index",
+    "loading": "/components/loading/index"
+  }
+}

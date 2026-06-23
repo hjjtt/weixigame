@@ -1,0 +1,11 @@
+{
+  "name": "adminStats",
+  "version": "1.0.0",
+  "description": "运营后台聚合统计：全平台用户增长/AI 调用/热门学科（管理员权限）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  },
+  "author": "Zhiji Team",
+  "license": "MIT"
+}

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "openapi": [
+      "security.imgSecCheck",
+      "security.msgSecCheck",
+      "security.textSecCheck",
+      "security.mediaCheckAsync"
+    ]
+  },
+  "triggers": [],
+  "timeout": 30
+}

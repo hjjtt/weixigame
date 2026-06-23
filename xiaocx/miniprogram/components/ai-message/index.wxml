@@ -1,0 +1,25 @@
+<view class="ai-msg">
+  <block wx:for="{{blocks}}" wx:key="index">
+    <view wx:if="{{item.type === 'md'}}" class="md-block">
+      <rich-text nodes="{{item.html}}" />
+    </view>
+    <view wx:elif="{{item.type === 'code'}}" class="code-block">
+      <view class="code-head">
+        <text class="code-lang">{{item.lang}}</text>
+        <text class="code-copy" catchtap="onCopy">复制全文</text>
+      </view>
+      <scroll-view class="code-scroll" scroll-x>
+        <text class="code-text" user-select="true">{{item.text}}</text>
+      </scroll-view>
+    </view>
+  </block>
+  <text wx:if="{{streaming}}" class="cursor">▍</text>
+
+  <view class="action-bar">
+    <view class="action" catchtap="onCopy">📋 复制</view>
+    <view class="action" catchtap="onThumbsUp">👍</view>
+    <view class="action" catchtap="onThumbsDown">👎</view>
+    <view class="action" catchtap="onRegenerate">🔄 重新生成</view>
+    <view class="action" catchtap="onShare">↗ 分享</view>
+  </view>
+</view>

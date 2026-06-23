@@ -1,0 +1,150 @@
+/* pages/ai/history/index.wxss */
+.history-page {
+  min-height: 100vh;
+  background: var(--color-bg-page);
+  padding-bottom: 180rpx;
+}
+
+/* 搜索框 */
+.search-bar {
+  padding: var(--spacing-md) var(--spacing-md) var(--spacing-sm);
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.search-inner {
+  display: flex;
+  align-items: center;
+  background: var(--color-bg-page);
+  border-radius: 999rpx;
+  padding: 0 24rpx;
+  height: 72rpx;
+}
+.search-icon { font-size: 28rpx; margin-right: 12rpx; }
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  height: 100%;
+  background: transparent;
+}
+.search-clear {
+  font-size: 28rpx;
+  color: var(--color-text-placeholder);
+  padding: 0 8rpx;
+}
+
+/* 时间轴分组 */
+.date-row {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-md) var(--spacing-sm);
+  gap: 16rpx;
+}
+.date-line {
+  flex: 1;
+  height: 1rpx;
+  background: var(--color-border);
+}
+.date-text {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+/* 卡片 */
+.card {
+  margin: 0 var(--spacing-md);
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+/* 条目 */
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20rpx;
+  padding: 28rpx var(--spacing-md);
+  border-bottom: 1rpx solid var(--color-border);
+  position: relative;
+}
+.item:last-child { border-bottom: none; }
+
+/* 时间轴小圆点 */
+.dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: var(--color-primary);
+  margin-top: 12rpx;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 4rpx var(--color-primary-light);
+}
+
+.item-body {
+  flex: 1;
+  min-width: 0;
+}
+.item-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.item-summary {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 8rpx;
+}
+.item-time {
+  font-size: 22rpx;
+  color: var(--color-text-placeholder);
+}
+.arrow {
+  font-size: 36rpx;
+  color: var(--color-text-placeholder);
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+/* 底部新建 */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20rpx var(--spacing-md);
+  background: rgba(255, 255, 255, 0.95);
+  border-top: 1rpx solid var(--color-border);
+  z-index: 100;
+}
+.new-chat-btn {
+  height: 96rpx;
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  box-shadow: 0 6rpx 20rpx rgba(74, 144, 226, 0.3);
+}
+.new-icon {
+  font-size: 36rpx;
+  font-weight: 300;
+  line-height: 1;
+}
+.new-text { font-size: 30rpx; }

@@ -1,0 +1,30 @@
+<view class="ai-input safe-bottom">
+  <view class="ai-input-toolbar">
+    <view class="ai-input-btn" wx:if="{{showImage}}" bindtap="onChooseImage">
+      <text class="icon">🖼</text>
+    </view>
+  </view>
+  <textarea class="ai-input-textarea"
+            placeholder="{{placeholder}}"
+            value="{{value}}"
+            maxlength="{{maxLength}}"
+            disabled="{{disabled}}"
+            auto-height
+            cursor-spacing="20"
+            bindinput="onInput"
+            bindfocus="onFocus"
+            bindblur="onBlur"></textarea>
+  <view class="ai-input-toolbar">
+    <view wx:if="{{showVoice && !value}}"
+          class="ai-input-btn"
+          hover-class="active"
+          bindtouchstart="onVoiceStart"
+          bindtouchend="onVoiceEnd">
+      <text class="icon">{{isRecording ? '🔴' : '🎙'}}</text>
+    </view>
+    <view wx:else class="ai-input-send {{sending ? 'disabled' : ''}}"
+          bindtap="onSend">
+      <text>{{sending ? '发送中' : '发送'}}</text>
+    </view>
+  </view>
+</view>

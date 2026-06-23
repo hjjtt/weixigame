@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "关于知记",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "navbar": "/components/navbar/index"
+  }
+}

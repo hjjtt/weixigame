@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "AI 设置",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#F5F7FB",
+  "usingComponents": {
+    "navbar": "/components/navbar/index",
+    "svg-icon": "/components/svg-icon/index"
+  }
+}

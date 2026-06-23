@@ -1,0 +1,63 @@
+<view class="page">
+  <navbar title="学习记录" show-back="{{true}}" background="#ffffff" color="#1F2937"></navbar>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="state-wrap">
+    <loading show="{{true}}" type="spinner" text="加载中..."></loading>
+  </view>
+
+  <view wx:elif="{{timeline.length === 0}}" class="state-wrap">
+    <empty text="暂无学习记录"></empty>
+  </view>
+
+  <!-- 时间轴 -->
+  <view wx:else class="timeline">
+    <!-- 每日分组 -->
+    <view wx:for="{{timeline}}" wx:key="dateLabel" wx:for-item="day" wx:for-index="dayIdx"
+          class="day-group">
+      <!-- 日期标题 -->
+      <view class="day-header">
+        <view class="day-dot"></view>
+        <view class="day-info">
+          <text class="day-desc">{{day.dateDesc}}</text>
+          <text class="day-weekday">{{day.weekday}}</text>
+        </view>
+        <view class="day-duration">{{day.totalDuration}} 分钟</view>
+      </view>
+
+      <!-- 当日记录列表 -->
+      <view class="day-records">
+        <view wx:for="{{day.records}}" wx:key="time" wx:for-item="rec" wx:for-index="recIdx"
+              class="record-item"
+              data-date-idx="{{dayIdx}}"
+              data-rec-idx="{{recIdx}}"
+              bindtap="onRecordTap">
+          <!-- 时间线连接 -->
+          <view class="record-line">
+            <view class="record-time-dot" style="background: {{rec.color}};"></view>
+            <view class="record-vline" wx:if="{{recIdx < day.records.length - 1}}"></view>
+          </view>
+          <!-- 内容 -->
+          <view class="record-body">
+            <view class="record-top">
+              <text class="record-time">{{rec.time}}</text>
+              <view class="record-subject" style="background: {{rec.color}}22; color: {{rec.color}};">
+                {{rec.subject}}
+              </view>
+            </view>
+            <view class="record-content">{{rec.content}}</view>
+            <view class="record-duration">
+              <text class="duration-icon">⏱</text>
+              <text>{{rec.duration}} 分钟</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部提示 -->
+    <view class="timeline-end">
+      <text>已显示全部记录</text>
+    </view>
+  </view>
+</view>

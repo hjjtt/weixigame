@@ -1,0 +1,12 @@
+{
+  "name": "aiImageUnderstand",
+  "version": "1.0.0",
+  "description": "图像理解（Qwen2.5-VL）：OCR / 笔记结构化 / 知识卡片",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "openai": "^4.28.0"
+  },
+  "author": "Zhiji Team",
+  "license": "MIT"
+}

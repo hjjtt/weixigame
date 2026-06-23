@@ -1,0 +1,216 @@
+<view class="page">
+  <!-- 底部进度条（始终显示） -->
+  <view class="progress-bar">
+    <view class="progress-steps">
+      <view wx:for="{{[1,2,3,4]}}" wx:key="*this" class="progress-step {{currentStep >= item ? 'step-active' : ''}}">
+        <view class="step-dot">{{item}}</view>
+        <text class="step-label">{{['模板','主题','预览','保存'][idx]}}</text>
+      </view>
+      <view class="progress-line">
+        <view class="progress-fill" style="width: {{(currentStep - 1) / 3 * 100}}%;"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 步骤1：选择模板 ===== -->
+  <view class="step-content" wx:if="{{currentStep === 1}}">
+    <view class="step-title">选择卡片模板</view>
+    <view class="step-desc">选择适合你学习目标的模板类型</view>
+
+    <view class="template-list">
+      <view
+        wx:for="{{templates}}"
+        wx:key="key"
+        class="template-card {{selectedTemplate === item.key ? 'template-selected' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onSelectTemplate"
+      >
+        <view class="tpl-icon" style="background: {{item.color}};">{{item.icon}}</view>
+        <view class="tpl-info">
+          <view class="tpl-name">{{item.name}}</view>
+          <view class="tpl-desc">{{item.desc}}</view>
+        </view>
+        <view class="tpl-check" wx:if="{{selectedTemplate === item.key}}">✓</view>
+      </view>
+    </view>
+
+    <view class="step-action" bindtap="onConfirmTemplate">
+      <text>下一步</text>
+    </view>
+  </view>
+
+  <!-- ===== 步骤2：输入主题 ===== -->
+  <view class="step-content" wx:if="{{currentStep === 2}}">
+    <view class="step-title">输入学习主题</view>
+    <view class="step-desc">告诉 AI 你想围绕什么主题生成知识卡片</view>
+
+    <view class="topic-input-wrap">
+      <input
+        class="topic-input"
+        placeholder="例如：光合作用、二次函数、英语语法…"
+        value="{{topic}}"
+        bindinput="onTopicInput"
+        maxlength="50"
+        focus
+      />
+      <view class="topic-count">{{topic.length}}/50</view>
+    </view>
+
+    <view class="step-nav">
+      <view class="nav-btn back" bindtap="onPrevStep">
+        <text>‹ 上一步</text>
+      </view>
+      <view class="nav-btn next {{topic.length < 2 ? 'btn-disabled' : ''}}" bindtap="onConfirmTopic">
+        <text>✨ 生成卡片</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 步骤3：AI 预览 ===== -->
+  <view class="step-content" wx:if="{{currentStep === 3}}">
+    <view class="step-title">AI 为你生成了知识卡片</view>
+    <view class="step-desc">主题：{{topic}}</view>
+
+    <!-- 生成中 -->
+    <view wx:if="{{generating}}" class="gen-wrap">
+      <loading show="{{true}}" type="spinner" text="AI 正在创作…"></loading>
+    </view>
+
+    <!-- 预览卡片 -->
+    <view class="preview-list" wx:else>
+      <view class="preview-card" wx:for="{{previewCards}}" wx:key="id">
+        <!-- 闪卡 -->
+        <block wx:if="{{item.type === 'flashcard'}}">
+          <view class="pc-tag pc-flash">⚡ 闪卡 {{idx + 1}}</view>
+          <view class="pc-front">
+            <view class="pc-label">正面</view>
+            <view class="pc-text">{{item.front}}</view>
+          </view>
+          <view class="pc-back">
+            <view class="pc-label">背面</view>
+            <view class="pc-text">{{item.back}}</view>
+          </view>
+        </block>
+        <!-- 问答卡 -->
+        <block wx:elif="{{item.type === 'qa'}}">
+          <view class="pc-tag pc-qa">❓ 问答 {{idx + 1}}</view>
+          <view class="pc-front">
+            <view class="pc-label">问题</view>
+            <view class="pc-text">{{item.question}}</view>
+          </view>
+          <view class="pc-back">
+            <view class="pc-label">答案</view>
+            <view class="pc-text">{{item.answer}}</view>
+          </view>
+        </block>
+        <!-- 思维导图 -->
+        <block wx:elif="{{item.type === 'mindmap'}}">
+          <view class="pc-tag pc-mind">🧠 导图 {{idx + 1}}</view>
+          <view class="pc-root">{{item.root}}</view>
+          <view class="pc-mind-list">
+            <view class="pc-mind-node" wx:for="{{item.children}}" wx:for-item="node" wx:key="name">
+              <view class="node-name">{{node.name}}</view>
+              <view class="node-children">
+                <view class="node-child" wx:for="{{node.children}}" wx:for-item="child" wx:key="*this">
+                  {{child}}
+                </view>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="step-nav" wx:if="{{!generating}}">
+      <view class="nav-btn back" bindtap="onPrevStep">
+        <text>‹ 上一步</text>
+      </view>
+      <view class="nav-btn next" bindtap="onConfirmCards">
+        <text>确认并编辑 ›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 步骤4：编辑 & 保存 ===== -->
+  <view class="step-content" wx:if="{{currentStep === 4}}">
+    <view class="step-title">编辑并保存</view>
+    <view class="step-desc">点击卡片可编辑内容</view>
+
+    <!-- 卡片列表 -->
+    <view class="edit-list">
+      <view
+        class="edit-card {{saved ? 'edit-card-saved' : ''}}"
+        wx:for="{{previewCards}}"
+        wx:key="id"
+        data-index="{{idx}}"
+        bindtap="onEditCard"
+      >
+        <view class="edit-card-head">
+          <view class="edit-card-idx">卡片 {{idx + 1}}</view>
+          <view class="edit-card-type">
+            {{item.type === 'flashcard' ? '闪卡' : item.type === 'qa' ? '问答' : '导图'}}
+          </view>
+        </view>
+        <view class="edit-card-body">
+          <text class="edit-preview-text">
+            {{item.front || item.question || item.root || ''}}
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 编辑弹层 -->
+    <view class="edit-overlay" wx:if="{{editingIndex >= 0}}" catchtap="onCancelEdit">
+      <view class="edit-modal" catchtap="">
+        <view class="edit-modal-title">编辑卡片 {{editingIndex + 1}}</view>
+        <view class="edit-field">
+          <text class="edit-label">正面 / 问题 / 主题</text>
+          <textarea
+            class="edit-textarea"
+            value="{{editFront}}"
+            bindinput="onEditFrontInput"
+            maxlength="200"
+          ></textarea>
+        </view>
+        <view class="edit-field" wx:if="{{previewCards[editingIndex].type !== 'mindmap'}}">
+          <text class="edit-label">背面 / 答案</text>
+          <textarea
+            class="edit-textarea"
+            value="{{editBack}}"
+            bindinput="onEditBackInput"
+            maxlength="500"
+          ></textarea>
+        </view>
+        <view class="edit-modal-actions">
+          <view class="edit-btn" bindtap="onCancelEdit">取消</view>
+          <view class="edit-btn primary" bindtap="onSaveEdit">保存</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部操作 -->
+    <view class="step-nav" wx:if="{{!saved}}">
+      <view class="nav-btn back" bindtap="onPrevStep">
+        <text>‹ 上一步</text>
+      </view>
+      <view class="nav-btn next save-btn" bindtap="onSaveAll">
+        <text>💾 保存全部卡片</text>
+      </view>
+    </view>
+
+    <!-- 保存成功 -->
+    <view class="saved-wrap" wx:if="{{saved}}">
+      <view class="saved-icon">🎉</view>
+      <view class="saved-text">卡片已保存成功！</view>
+      <view class="saved-hint">可以在"学习中心 > 我的卡片"中查看</view>
+    </view>
+  </view>
+
+  <!-- AI 内容版权与免责提示（任务书模块3-版权规范） -->
+  <view class="ai-disclaimer">
+    <text>🤖 以上卡片由 AI 生成，仅供参考，不构成专业意见。</text>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view style="height: 120rpx;"></view>
+</view>

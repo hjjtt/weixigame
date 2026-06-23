@@ -1,0 +1,9 @@
+{
+  "name": "getData",
+  "version": "1.0.0",
+  "description": "通用数据查询：首页仪表盘/学习统计/学科列表/卡片列表",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

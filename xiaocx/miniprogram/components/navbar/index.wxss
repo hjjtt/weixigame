@@ -1,0 +1,36 @@
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+}
+.navbar-transparent {
+  background: transparent !important;
+}
+.navbar-status { width: 100%; }
+.navbar-content {
+  display: flex;
+  align-items: center;
+  padding: 0 24rpx;
+  position: relative;
+}
+.navbar-left {
+  width: 80rpx;
+  display: flex;
+  align-items: center;
+  font-size: 48rpx;
+  font-weight: 300;
+}
+.navbar-title {
+  flex: 1;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.navbar-right {
+  min-width: 80rpx;
+  text-align: right;
+  font-size: 28rpx;
+}

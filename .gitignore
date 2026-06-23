@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude / AI tools
+.claude/
+.playwright-mcp/
+.agents/
+.codegraph/
+
+# Build artifacts
+dist/
+*.zip
+
+# Bun
+bun.lockb
+
+# Windows reserved name
+nul
+
+# Secrets
+.env
+*.key
+*.pem
+
+# Skills lock
+skills-lock.json
+
+# Docx files (generated)
+*.docx

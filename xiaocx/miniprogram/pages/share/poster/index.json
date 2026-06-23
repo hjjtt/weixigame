@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "生成海报",
+  "navigationBarBackgroundColor": "#ffffff",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "navbar": "/components/navbar/index"
+  }
+}

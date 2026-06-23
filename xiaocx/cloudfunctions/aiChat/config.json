@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "openapi": []
+  },
+  "triggers": [],
+  "timeout": 60,
+  "env": {
+    "MODELSCOPE_API_KEY": "YOUR_MODELSCOPE_API_KEY"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "openapi": [
+      "auth.code2Session"
+    ]
+  },
+  "triggers": [],
+  "timeout": 60,
+  "env": {
+    "LOGIN_TOKEN_SECRET": "change_me_to_a_long_random_string",
+    "WX_APPID": "",
+    "WX_SECRET": ""
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "隐私协议",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#F5F7FB",
+  "usingComponents": {
+    "navbar": "/components/navbar/index",
+    "confirm-dialog": "/components/confirm-dialog/index"
+  }
+}

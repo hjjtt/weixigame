@@ -1,0 +1,94 @@
+{
+  "pages": [
+    "pages/home/index/index",
+    "pages/home/search/index",
+    "pages/home/notice/index",
+    "pages/home/about/index",
+    "pages/home/feedback/index",
+    "pages/study/index/index",
+    "pages/study/card-list/index",
+    "pages/study/card-detail/index",
+    "pages/study/subject/index",
+    "pages/study/stats/index",
+    "pages/study/record/index",
+    "pages/study/review/index",
+    "pages/study/wrong-list/index",
+    "pages/study/wrong-add/index",
+    "pages/study/wrong-detail/index",
+    "pages/ai/index/index",
+    "pages/ai/chat/index",
+    "pages/ai/photo-solve/index",
+    "pages/ai/summarize/index",
+    "pages/ai/card-workshop/index",
+    "pages/ai/history/index",
+    "pages/ai/settings/index",
+    "pages/me/index/index",
+    "pages/me/profile/index",
+    "pages/me/login/index",
+    "pages/me/settings/index",
+    "pages/me/data/index",
+    "pages/me/vip/index",
+    "pages/me/privacy/index",
+    "pages/me/feedback/index",
+    "pages/me/coins/index",
+    "pages/me/team/index",
+    "pages/admin/index/index",
+    "pages/share/card-view/index",
+    "pages/share/group-rank/index",
+    "pages/share/poster/index",
+    "pages/share/result/index",
+    "pages/common/subscribe/index",
+    "pages/common/webview/index"
+  ],
+  "tabBar": {
+    "color": "#94A3B8",
+    "selectedColor": "#2563EB",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index/index",
+        "text": "首页",
+        "iconPath": "images/icons/home.png",
+        "selectedIconPath": "images/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/study/index/index",
+        "text": "学习",
+        "iconPath": "images/icons/study.png",
+        "selectedIconPath": "images/icons/study-active.png"
+      },
+      {
+        "pagePath": "pages/ai/index/index",
+        "text": "AI",
+        "iconPath": "images/icons/ai.png",
+        "selectedIconPath": "images/icons/ai-active.png"
+      },
+      {
+        "pagePath": "pages/me/index/index",
+        "text": "我的",
+        "iconPath": "images/icons/me.png",
+        "selectedIconPath": "images/icons/me-active.png"
+      }
+    ]
+  },
+  "window": {
+    "navigationBarTitleText": "知记",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F8FAFC"
+  },
+  "requiredPrivateInfos": [
+    "chooseLocation",
+    "getLocation"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于获取您的位置信息"
+    }
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "__usePrivacyCheck__": false
+}

@@ -1,0 +1,105 @@
+<navbar title="会员中心" show-back="{{true}}" />
+
+<view class="vip-page">
+
+  <!-- 顶部身份卡片 -->
+  <view class="hero">
+    <view class="hero-card">
+      <view class="hero-badge">👑</view>
+      <view class="hero-level">{{vipLevel}}</view>
+      <view class="hero-expire" wx:if="{{vipExpire}}">有效期至 {{vipExpire}}</view>
+      <view class="hero-expire" wx:else>升级会员，解锁全部 AI 能力</view>
+    </view>
+  </view>
+
+  <!-- 套餐选择 -->
+  <view class="section-title">选择套餐</view>
+  <view class="plans">
+    <view
+      wx:for="{{plans}}"
+      wx:key="key"
+      class="plan-card {{selectedIndex === index ? 'active' : ''}} {{item.highlight ? 'highlight' : ''}}"
+      data-index="{{index}}"
+      bindtap="onSelectPlan"
+    >
+      <!-- 标签 -->
+      <view wx:if="{{item.tag}}" class="plan-tag">{{item.tag}}</view>
+      <view class="plan-name">{{item.name}}</view>
+      <view class="plan-price">
+        <text class="plan-yen">¥</text>
+        <text class="plan-num">{{item.price}}</text>
+      </view>
+      <view class="plan-original">原价 ¥{{item.original}}</view>
+      <view class="plan-desc">{{item.desc}}</view>
+    </view>
+  </view>
+
+  <!-- 权益对比 -->
+  <view class="section-title">权益对比</view>
+  <view class="benefit-card">
+    <view class="benefit-header">
+      <view class="benefit-col benefit-name">权益内容</view>
+      <view class="benefit-col benefit-free">免费版</view>
+      <view class="benefit-col benefit-vip">会员版</view>
+    </view>
+    <view
+      wx:for="{{benefits}}"
+      wx:key="name"
+      class="benefit-row {{index % 2 === 0 ? '' : 'alt'}}"
+    >
+      <view class="benefit-col benefit-name">{{item.name}}</view>
+      <view class="benefit-col benefit-free">{{item.free}}</view>
+      <view class="benefit-col benefit-vip">{{item.vip}}</view>
+    </view>
+  </view>
+
+  <!-- 购买按钮 -->
+  <view class="buy-bar safe-bottom">
+    <view class="buy-btn" bindtap="onBuy">
+      <text class="buy-btn-text">立即开通 ¥{{plans[selectedIndex].price}}</text>
+    </view>
+    <view class="buy-hint">支持随时取消，到期后自动降级为免费版</view>
+  </view>
+</view>
+
+<!-- 购买确认弹窗 -->
+<view class="dialog-mask" wx:if="{{showBuyDialog}}">
+  <view class="dialog-wrap" catchtap="">
+    <view class="dialog-header">
+      <text class="dialog-title">确认购买</text>
+    </view>
+    <view class="dialog-body" wx:if="{{selectedPlan}}">
+      <view class="dialog-plan">
+        <text class="dialog-plan-name">{{selectedPlan.name}}</text>
+        <text class="dialog-plan-price">¥{{selectedPlan.price}}</text>
+      </view>
+      <view class="dialog-info">
+        <view class="dialog-info-row">
+          <text class="dialog-info-label">原价</text>
+          <text class="dialog-info-val strikethrough">¥{{selectedPlan.original}}</text>
+        </view>
+        <view class="dialog-info-row">
+          <text class="dialog-info-label">节省</text>
+          <text class="dialog-info-val save">¥{{selectedPlan.original - selectedPlan.price}}</text>
+        </view>
+      </view>
+      <view class="dialog-note">* 此为模拟支付，不会实际扣费</view>
+    </view>
+    <view class="dialog-actions">
+      <view class="dialog-btn cancel" bindtap="onCancelBuy">取消</view>
+      <view class="dialog-btn confirm" bindtap="onConfirmBuy">确认支付</view>
+    </view>
+  </view>
+</view>
+
+<!-- 购买成功弹窗 -->
+<view class="dialog-mask" wx:if="{{showResultDialog}}">
+  <view class="dialog-wrap result-wrap" catchtap="">
+    <view class="result-icon">🎉</view>
+    <view class="result-title">购买成功</view>
+    <view class="result-text">{{resultText}}</view>
+    <view class="dialog-actions">
+      <view class="dialog-btn confirm full" bindtap="onCloseResult">我知道了</view>
+    </view>
+  </view>
+</view>

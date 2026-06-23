@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "卡片详情",
+  "navigationBarBackgroundColor": "#ffffff",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#f5f6f8",
+  "usingComponents": {
+    "navbar": "/components/navbar/index",
+    "share-card": "/components/share-card/index",
+    "confirm-dialog": "/components/confirm-dialog/index"
+  }
+}

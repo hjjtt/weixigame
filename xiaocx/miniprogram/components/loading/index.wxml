@@ -1,0 +1,11 @@
+<view wx:if="{{show}}" class="loading {{fullscreen ? 'loading-fullscreen' : ''}}">
+  <block wx:if="{{type === 'spinner'}}">
+    <view class="spinner"></view>
+    <view class="loading-text" wx:if="{{text}}">{{text}}</view>
+  </block>
+  <block wx:else>
+    <view class="skeleton" wx:for="{{rows}}" wx:key="*this">
+      <view class="skeleton-line" style="width: {{item % 2 === 0 ? '60%' : '90%'}};"></view>
+    </view>
+  </block>
+</view>

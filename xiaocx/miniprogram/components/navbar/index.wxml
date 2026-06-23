@@ -1,0 +1,15 @@
+<view class="navbar {{transparent ? 'navbar-transparent' : ''}}"
+      style="background: {{background}}; color: {{color}};">
+  <view class="navbar-status" style="height: {{statusBarHeight}}px;"></view>
+  <view class="navbar-content" style="height: {{navBarHeight}}px;">
+    <view class="navbar-left" wx:if="{{showBack}}" bindtap="onBack">
+      <svg-icon name="back" size="lg" />
+    </view>
+    <view class="navbar-title">{{title}}</view>
+    <view class="navbar-right" bindtap="onRight">
+      <text wx:if="{{rightText}}">{{rightText}}</text>
+      <slot name="right"></slot>
+    </view>
+  </view>
+</view>
+<view style="height: {{statusBarHeight + navBarHeight}}px;" wx:if="{{!transparent}}"></view>

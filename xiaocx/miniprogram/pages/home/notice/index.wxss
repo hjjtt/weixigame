@@ -1,0 +1,108 @@
+/* pages/home/notice/index.wxss */
+.notice-page {
+  min-height: 100vh;
+  background: #F5F7FB;
+  padding-top: 180rpx;
+}
+
+/* tab 栏 */
+.tab-bar {
+  display: flex;
+  background: #fff;
+  padding: 16rpx 24rpx 0;
+  border-bottom: 1rpx solid #F0F1F5;
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 28rpx;
+  color: #6B7280;
+  position: relative;
+}
+.tab-active {
+  color: #3D7BFF;
+  font-weight: 600;
+}
+.tab-active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 6rpx;
+  border-radius: 3rpx;
+  background: #3D7BFF;
+}
+
+/* 全部已读 */
+.mark-read {
+  text-align: right;
+  padding: 16rpx 32rpx;
+  font-size: 24rpx;
+  color: #3D7BFF;
+}
+
+/* 通知列表 */
+.notice-list {
+  padding: 0 24rpx;
+}
+.notice-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  background: #fff;
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+  border-radius: 20rpx;
+  transition: background .2s;
+}
+.notice-unread {
+  background: #FAFCFF;
+}
+
+/* 未读红点 */
+.unread-dot {
+  position: absolute;
+  top: 32rpx;
+  left: 12rpx;
+  width: 14rpx;
+  height: 14rpx;
+  background: #FF4D4F;
+  border-radius: 50%;
+}
+
+/* 图标 */
+.notice-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  flex-shrink: 0;
+}
+
+/* 内容 */
+.notice-body {
+  flex: 1;
+  margin-left: 20rpx;
+}
+.notice-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+.notice-summary {
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  color: #6B7280;
+  line-height: 1.5;
+}
+.notice-time {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #9CA3AF;
+}

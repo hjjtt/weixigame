@@ -1,0 +1,161 @@
+/* pages/me/login/index.wxss */
+.login-page {
+  min-height: 100vh;
+  background: #fff;
+  padding: 0 var(--spacing-lg) env(safe-area-inset-bottom);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 品牌区 */
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 80rpx;
+}
+.brand-logo {
+  width: 140rpx;
+  height: 140rpx;
+  background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);
+  color: #fff;
+  font-size: 72rpx;
+  font-weight: 700;
+  border-radius: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(37,99,235,.35);
+}
+.brand-name {
+  margin-top: 24rpx;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: 4rpx;
+}
+.brand-slogan {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+
+/* 插图 */
+.hero-illu {
+  margin: 60rpx 0 40rpx;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 32rpx;
+}
+.illu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+/* 微信按钮 */
+.btn-wrap {
+  margin-top: 60rpx;
+  padding: 0 32rpx;
+}
+.wechat-btn {
+  height: 96rpx;
+  background: #07C160;
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 500;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  box-shadow: 0 6rpx 16rpx rgba(7,193,96,.3);
+}
+.wechat-btn svg-icon { margin-right: 12rpx; }
+.btn-disabled { opacity: .6; }
+
+/* 协议 */
+.agreement {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 32rpx;
+  padding: 0 32rpx;
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+.checkbox {
+  width: 32rpx;
+  height: 32rpx;
+  border: 2rpx solid #D1D5DB;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 22rpx;
+  margin-right: 12rpx;
+  margin-top: 4rpx;
+  flex-shrink: 0;
+}
+.checkbox.checked {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.agreement-text {
+  flex: 1;
+  line-height: 1.6;
+}
+.link {
+  color: var(--color-primary);
+}
+
+/* 其他登录 */
+.other-login {
+  margin-top: 80rpx;
+  padding: 0 32rpx;
+}
+.divider {
+  display: block;
+  text-align: center;
+  color: var(--color-text-placeholder);
+  font-size: 24rpx;
+  position: relative;
+  margin-bottom: 32rpx;
+}
+.divider::before,
+.divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 25%;
+  height: 1rpx;
+  background: var(--color-border);
+}
+.divider::before { left: 10%; }
+.divider::after  { right: 10%; }
+
+.other-icons {
+  display: flex;
+  justify-content: space-around;
+}
+.other-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+}
+
+.footer {
+  margin-top: auto;
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--color-text-placeholder);
+  padding: 40rpx 0;
+}

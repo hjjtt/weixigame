@@ -1,0 +1,70 @@
+page { background: #f5f6f8; }
+
+.state-wrap { padding-top: 80rpx; }
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  padding: 24rpx 16rpx 48rpx;
+}
+.item {
+  width: 33.3333%;
+  padding: 20rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  position: relative;
+  transition: opacity .2s;
+}
+.item-active { opacity: 1; }
+
+.item-icon {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52rpx;
+  color: #ffffff;
+  transition: box-shadow .25s ease, transform .2s;
+}
+.item-active .item-icon {
+  transform: scale(1.1);
+}
+
+.item-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+.item-active .item-name {
+  color: #4A90E2;
+}
+
+.item-errors {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+}
+.errors-num {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #EF4444;
+}
+.errors-label {
+  font-size: 20rpx;
+  color: #9CA3AF;
+}
+.item-errors.ok .errors-label {
+  color: #10B981;
+}
+
+.active-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  margin-top: 4rpx;
+}
